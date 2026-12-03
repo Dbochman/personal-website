@@ -1,37 +1,5 @@
 [
   {
-    "timestamp": "2025-11-29T00:00:00.000Z",
-    "date": "2025-11-29",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-11-23",
-      "end": "2025-11-29"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
-    "timestamp": "2025-11-30T00:00:00.000Z",
-    "date": "2025-11-30",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-11-24",
-      "end": "2025-11-30"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
     "timestamp": "2025-12-01T00:00:00.000Z",
     "date": "2025-12-01",
     "dataState": "final",
@@ -5837,20 +5805,52 @@
       "totalImpressions": 111,
       "averageCTR": 1.8,
       "averagePosition": 17.2
+    }
+  },
+  {
+    "timestamp": "2026-11-29T00:00:00.000Z",
+    "date": "2026-11-29",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-11-23",
+      "end": "2026-11-29"
     },
-    "collectedAt": "2026-11-30T17:59:50.087Z",
+    "summary": {
+      "totalClicks": 2,
+      "totalImpressions": 113,
+      "averageCTR": 1.77,
+      "averagePosition": 17.4
+    }
+  },
+  {
+    "timestamp": "2026-11-30T00:00:00.000Z",
+    "date": "2026-11-30",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-11-24",
+      "end": "2026-11-30"
+    },
+    "summary": {
+      "totalClicks": 2,
+      "totalImpressions": 125,
+      "averageCTR": 1.6,
+      "averagePosition": 16.4
+    },
+    "collectedAt": "2026-12-03T06:00:59.291Z",
     "detailCoverage": {
       "queries": {
-        "rowCount": 3,
+        "rowCount": 2,
         "clicks": 0,
         "impressions": 14,
-        "impressionShare": 12.6
+        "impressionShare": 11.2
       },
       "pages": {
         "rowCount": 9,
         "clicks": 2,
-        "impressions": 112,
-        "impressionShare": 100.9
+        "impressions": 126,
+        "impressionShare": 100.8
       }
     },
     "topQueries": [
@@ -5859,44 +5859,44 @@
         "clicks": 0,
         "impressions": 11,
         "ctr": 0,
-        "position": 5.9
+        "position": 5.6
       },
       {
         "query": "tailscale for internal dashboards",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 3,
         "ctr": 0,
-        "position": 15.5
-      },
-      {
-        "query": "netlify decap cms",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
+        "position": 15.3
       }
     ],
     "topPages": [
       {
         "page": "https://dylanbochman.com/blog/2026-01-15-decap-cms-netlify-setup-guide",
         "clicks": 1,
-        "impressions": 70,
-        "ctr": 0.014285714285714285,
-        "position": 11.4
+        "impressions": 73,
+        "ctr": 0.0136986301369863,
+        "position": 12
       },
       {
         "page": "https://dylanbochman.com/blog/2026-06-21-disk-utility-said-it-fixed-my-mac",
         "clicks": 1,
-        "impressions": 2,
-        "ctr": 0.5,
-        "position": 8
+        "impressions": 7,
+        "ctr": 0.14285714285714285,
+        "position": 5.4
       },
       {
         "page": "https://dylanbochman.com/blog/2026-01-25-dotfiles-for-ai-assisted-development",
         "clicks": 0,
-        "impressions": 18,
+        "impressions": 20,
         "ctr": 0,
-        "position": 13.5
+        "position": 12.7
+      },
+      {
+        "page": "https://dylanbochman.com/blog/2026-08-09-the-smallest-useful-tailscale-setup",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 8.9
       },
       {
         "page": "https://dylanbochman.com/projects/retry-storm-simulator",
@@ -5911,13 +5911,6 @@
         "impressions": 7,
         "ctr": 0,
         "position": 54.6
-      },
-      {
-        "page": "https://dylanbochman.com/blog/2026-08-09-the-smallest-useful-tailscale-setup",
-        "clicks": 0,
-        "impressions": 4,
-        "ctr": 0,
-        "position": 9.3
       },
       {
         "page": "https://dylanbochman.com/",
