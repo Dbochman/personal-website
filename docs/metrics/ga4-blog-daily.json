@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "collectedAt": "2026-11-30T17:59:52.773Z",
+  "collectedAt": "2026-12-04T14:10:34.461Z",
   "timeZone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
-    "endDate": "2026-11-28"
+    "endDate": "2026-12-02"
   },
   "source": "GA4 date + pagePath; completed property-timezone days",
   "notes": "Page views are additive. Sessions/users can overlap across posts and days. Empty pages means no activity reported by GA4, not proof tracking was active.",
@@ -9359,6 +9359,131 @@
           "pageViews": 4,
           "sessions": 4,
           "users": 4
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "pageViews": 30,
+      "pages": [
+        {
+          "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
+          "pageViews": 6,
+          "sessions": 6,
+          "users": 6
+        },
+        {
+          "page": "/blog/2026-01-09-adding-a-cms-to-a-static-site",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-01-10-architecture-of-a-free-website",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-01-10-automating-the-blog-itself",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-01-10-theme-persistence-and-the-code-reviewer-who-never-sleeps",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-01-11-shaving-minutes-off-deploys",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-03-31-axios-supply-chain-attack",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-06-21-decap-cms-hook-netlify-build-config-yml",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-10-24-taking-control-of-a-samsung-frame",
+          "pageViews": 4,
+          "sessions": 4,
+          "users": 4
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "pageViews": 16,
+      "pages": [
+        {
+          "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-01-15-the-serverless-kanban",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
+          "pageViews": 6,
+          "sessions": 6,
+          "users": 6
+        },
+        {
+          "page": "/blog/2026-03-31-axios-supply-chain-attack",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-10-24-taking-control-of-a-samsung-frame",
+          "pageViews": 5,
+          "sessions": 6,
+          "users": 6
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "pageViews": 0,
+      "pages": []
+    },
+    {
+      "date": "2026-12-02",
+      "pageViews": 2,
+      "pages": [
+        {
+          "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-10-20-emudhra-certificate-incident",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
         }
       ]
     }
