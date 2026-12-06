@@ -2253,5 +2253,61 @@
       "grossAmount": 1.19
     },
     "status": "valid"
+  },
+  {
+    "timestamp": "2026-12-06T14:45:51.919Z",
+    "date": "2026-12-06",
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-06",
+      "description": "Dec 1 - Dec 6, 2026"
+    },
+    "summary": {
+      "totalMinutes": 14660,
+      "totalGrossAmount": 97.05,
+      "totalDiscountAmount": 97.05,
+      "totalNetAmount": 0
+    },
+    "byRunner": {
+      "linux": {
+        "minutes": 14467,
+        "grossAmount": 86.8
+      },
+      "macos": {
+        "minutes": 160,
+        "grossAmount": 9.92
+      },
+      "windows": {
+        "minutes": 33,
+        "grossAmount": 0.33
+      }
+    },
+    "byRepository": [
+      {
+        "name": "personal-website",
+        "minutes": 13461,
+        "grossAmount": 80.77
+      },
+      {
+        "name": "op-research",
+        "minutes": 1006,
+        "grossAmount": 6.04
+      },
+      {
+        "name": "EchoNest",
+        "minutes": 186,
+        "grossAmount": 9.82
+      },
+      {
+        "name": "dotfiles",
+        "minutes": 7,
+        "grossAmount": 0.43
+      }
+    ],
+    "storage": {
+      "gbHours": 3541.58,
+      "grossAmount": 1.19
+    },
+    "status": "valid"
   }
 ]
