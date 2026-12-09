@@ -1,85 +1,5 @@
 [
   {
-    "timestamp": "2025-12-03T00:00:00.000Z",
-    "date": "2025-12-03",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-11-27",
-      "end": "2025-12-03"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
-    "timestamp": "2025-12-04T00:00:00.000Z",
-    "date": "2025-12-04",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-11-28",
-      "end": "2025-12-04"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
-    "timestamp": "2025-12-05T00:00:00.000Z",
-    "date": "2025-12-05",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-11-29",
-      "end": "2025-12-05"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
-    "timestamp": "2025-12-06T00:00:00.000Z",
-    "date": "2025-12-06",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-11-30",
-      "end": "2025-12-06"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
-    "timestamp": "2025-12-07T00:00:00.000Z",
-    "date": "2025-12-07",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-12-01",
-      "end": "2025-12-07"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
     "timestamp": "2025-12-08T00:00:00.000Z",
     "date": "2025-12-08",
     "dataState": "final",
@@ -5837,101 +5757,195 @@
       "totalImpressions": 138,
       "averageCTR": 0.72,
       "averagePosition": 15.8
+    }
+  },
+  {
+    "timestamp": "2026-12-03T00:00:00.000Z",
+    "date": "2026-12-03",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-11-27",
+      "end": "2026-12-03"
     },
-    "collectedAt": "2026-12-04T14:10:37.892Z",
+    "summary": {
+      "totalClicks": 1,
+      "totalImpressions": 166,
+      "averageCTR": 0.6,
+      "averagePosition": 17.9
+    }
+  },
+  {
+    "timestamp": "2026-12-04T00:00:00.000Z",
+    "date": "2026-12-04",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-11-28",
+      "end": "2026-12-04"
+    },
+    "summary": {
+      "totalClicks": 1,
+      "totalImpressions": 168,
+      "averageCTR": 0.6,
+      "averagePosition": 17.4
+    }
+  },
+  {
+    "timestamp": "2026-12-05T00:00:00.000Z",
+    "date": "2026-12-05",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-11-29",
+      "end": "2026-12-05"
+    },
+    "summary": {
+      "totalClicks": 0,
+      "totalImpressions": 169,
+      "averageCTR": 0,
+      "averagePosition": 17.4
+    }
+  },
+  {
+    "timestamp": "2026-12-06T00:00:00.000Z",
+    "date": "2026-12-06",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-11-30",
+      "end": "2026-12-06"
+    },
+    "summary": {
+      "totalClicks": 0,
+      "totalImpressions": 172,
+      "averageCTR": 0,
+      "averagePosition": 17.4
+    }
+  },
+  {
+    "timestamp": "2026-12-07T00:00:00.000Z",
+    "date": "2026-12-07",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-07"
+    },
+    "summary": {
+      "totalClicks": 0,
+      "totalImpressions": 166,
+      "averageCTR": 0,
+      "averagePosition": 17.8
+    },
+    "collectedAt": "2026-12-09T19:49:20.389Z",
     "detailCoverage": {
       "queries": {
-        "rowCount": 2,
+        "rowCount": 4,
         "clicks": 0,
-        "impressions": 15,
-        "impressionShare": 10.9
+        "impressions": 17,
+        "impressionShare": 10.2
       },
       "pages": {
         "rowCount": 9,
-        "clicks": 1,
-        "impressions": 140,
-        "impressionShare": 101.4
+        "clicks": 0,
+        "impressions": 170,
+        "impressionShare": 102.4
       }
     },
     "topQueries": [
       {
         "query": "git gateway",
         "clicks": 0,
-        "impressions": 12,
+        "impressions": 8,
         "ctr": 0,
-        "position": 5.8
+        "position": 5.9
+      },
+      {
+        "query": "netlify git gateway",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8.3
       },
       {
         "query": "tailscale for internal dashboards",
         "clicks": 0,
-        "impressions": 3,
+        "impressions": 4,
         "ctr": 0,
-        "position": 15.3
+        "position": 13.3
+      },
+      {
+        "query": "gateway notes netlify",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 43
       }
     ],
     "topPages": [
       {
         "page": "https://dylanbochman.com/blog/2026-01-15-decap-cms-netlify-setup-guide",
-        "clicks": 1,
-        "impressions": 75,
-        "ctr": 0.013333333333333334,
-        "position": 12.3
+        "clicks": 0,
+        "impressions": 73,
+        "ctr": 0,
+        "position": 19.9
       },
       {
         "page": "https://dylanbochman.com/blog/2026-01-25-dotfiles-for-ai-assisted-development",
         "clicks": 0,
-        "impressions": 20,
+        "impressions": 37,
         "ctr": 0,
-        "position": 13.5
+        "position": 17.1
       },
       {
         "page": "https://dylanbochman.com/blog/2026-06-21-disk-utility-said-it-fixed-my-mac",
         "clicks": 0,
-        "impressions": 12,
+        "impressions": 18,
         "ctr": 0,
-        "position": 5.8
+        "position": 6.9
       },
       {
         "page": "https://dylanbochman.com/blog/2026-08-09-the-smallest-useful-tailscale-setup",
         "clicks": 0,
-        "impressions": 11,
+        "impressions": 13,
         "ctr": 0,
-        "position": 7.8
-      },
-      {
-        "page": "https://dylanbochman.com/projects/retry-storm-simulator",
-        "clicks": 0,
-        "impressions": 8,
-        "ctr": 0,
-        "position": 52.5
-      },
-      {
-        "page": "https://dylanbochman.com/blog/2026-01-09-adding-a-cms-to-a-static-site/",
-        "clicks": 0,
-        "impressions": 7,
-        "ctr": 0,
-        "position": 54.6
+        "position": 11.8
       },
       {
         "page": "https://dylanbochman.com/",
         "clicks": 0,
-        "impressions": 4,
+        "impressions": 10,
         "ctr": 0,
-        "position": 4
+        "position": 5.8
+      },
+      {
+        "page": "https://dylanbochman.com/projects/retry-storm-simulator",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 52.3
       },
       {
         "page": "https://dylanbochman.com/blog",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 6,
         "ctr": 0,
-        "position": 5
+        "position": 6.8
+      },
+      {
+        "page": "https://dylanbochman.com/blog/2026-01-09-adding-a-cms-to-a-static-site/",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 32
       },
       {
         "page": "https://dylanbochman.com/blog/2026-10-24-taking-control-of-a-samsung-frame",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 11
+        "position": 10.5
       }
     ]
   }
