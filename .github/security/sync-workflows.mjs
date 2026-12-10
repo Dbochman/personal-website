@@ -91,6 +91,16 @@ for (const filename of readdirSync(directory).filter(name => name.endsWith('.yml
       }
     }
     const install = job.steps.findIndex(step => step.run === 'npm ci');
+    const metricsDiff = job.steps[install - 1];
+    const audit = job.steps.find(step => step.run === 'node scripts/audit-dependencies.mjs');
+    if (metricsDiff?.id !== 'metrics-diff' || metricsDiff['continue-on-error'] ||
+        metricsDiff.if !== "github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'automation/metrics-')" ||
+        !metricsDiff.run?.includes('git show "$BASE_SHA:.github/security/metrics-diff-check.py" | python3 -') ||
+        audit?.env?.VERIFIED_METRICS_ONLY !== '${{ steps.metrics-diff.outputs.metrics_only }}' ||
+        job.steps.some(step => step !== audit && step.env?.VERIFIED_METRICS_ONLY !== undefined) ||
+        job.env?.VERIFIED_METRICS_ONLY !== undefined || workflow.env.VERIFIED_METRICS_ONLY !== undefined) {
+      throw new Error('Metrics audit policy requires a verified generated-data diff from the PR base');
+    }
     if (job.steps[install + 1]?.run !== 'node .github/security/blog-content-check.mjs' ||
         job.steps[install + 1].if !== undefined || job.steps[install + 1]['continue-on-error'] ||
         /BLOG_CONTENT_GATE:|BLOG_CONTENT_FILES:/.test(result)) {
