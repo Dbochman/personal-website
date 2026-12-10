@@ -33,6 +33,25 @@ test('fails closed on missing, failed, or incomplete audit results', () => {
   }]) assert.throws(() => reviewAudit(report, {}, () => '3.1.4'));
 });
 
+test('only verified metrics may report low or moderate dev-only advisories without blocking', () => {
+  for (const severity of ['low', 'moderate', 'high', 'critical', undefined]) {
+    const { report, lock } = fixture('11.0.8', 'https://github.com/advisories/GHSA-3924-r96c-gp9w');
+    const finding = report.vulnerabilities.minimatch;
+    finding.severity = finding.via[0].severity = severity;
+    lock.packages['node_modules/minimatch'].dev = true;
+    const check = (metricsOnly) => reviewAudit(report, lock, () => '11.0.8', { metricsOnly });
+    assert.equal(check(false).rejected.length, 1);
+    const defer = severity === 'low' || severity === 'moderate';
+    assert.equal(check(true).deferred.length, Number(defer));
+    assert.equal(check(true).rejected.length, Number(!defer));
+
+    finding.nodes.push('node_modules/production-tool/node_modules/minimatch');
+    lock.packages[finding.nodes[1]] = { version: '11.0.8' };
+    assert.equal(check(true).deferred.length, 0);
+    assert.equal(check(true).rejected.length, 1);
+  }
+});
+
 function picomatchFixture() {
   return {
     report: { metadata: { vulnerabilities: { total: 1 } }, vulnerabilities: {
