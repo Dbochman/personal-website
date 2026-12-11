@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-10T21:46:21.729Z",
+  "generated": "2026-12-11T22:45:08.634Z",
   "searchConsole": {
-    "lastCheck": "2026-12-10T21:45:34.380Z",
+    "lastCheck": "2026-12-11T22:44:41.153Z",
     "clicks": 0,
-    "impressions": 165,
+    "impressions": 163,
     "averageCTR": 0,
-    "averagePosition": 18.4
+    "averagePosition": 18.5
   },
   "analytics": {
-    "lastCheck": "2026-12-10T21:46:21.171Z",
-    "sessions_7d": 255,
-    "users_7d": 243,
-    "pageviews_7d": 260,
+    "lastCheck": "2026-12-11T22:45:08.221Z",
+    "sessions_7d": 261,
+    "users_7d": 248,
+    "pageviews_7d": 266,
     "avgSessionDuration": 15,
-    "bounceRate": 0.8,
+    "bounceRate": 0.79,
     "topPages": [
       {
         "page": "/",
-        "pageViews": 59
+        "pageViews": 64
       },
       {
         "page": "/blog",
@@ -38,52 +38,52 @@
     ]
   },
   "webVitals": {
-    "lastCheck": "2026-12-10T21:46:21.171Z",
+    "lastCheck": "2026-12-11T22:45:08.221Z",
     "source": "rum",
     "metrics": {
       "TTFB": {
-        "count": 325,
-        "average": 239.90153846153845,
+        "count": 332,
+        "average": 236.54518072289156,
         "unit": "ms",
         "ratings": {
-          "good": 303,
-          "needs-improvement": 7,
-          "poor": 15
+          "good": 306,
+          "needs-improvement": 15,
+          "poor": 11
         },
-        "goodPercent": 93
+        "goodPercent": 92
       },
       "FCP": {
-        "count": 251,
-        "average": 581.8725099601594,
+        "count": 259,
+        "average": 605.5598455598456,
         "unit": "ms",
         "ratings": {
-          "good": 229,
-          "needs-improvement": 9,
-          "poor": 13
+          "good": 236,
+          "needs-improvement": 12,
+          "poor": 11
         },
         "goodPercent": 91
       },
       "LCP": {
-        "count": 155,
-        "average": 575.8903225806451,
+        "count": 161,
+        "average": 637.1552795031056,
         "unit": "ms",
         "ratings": {
-          "good": 152,
+          "good": 157,
           "needs-improvement": 3,
-          "poor": 0
+          "poor": 1
         },
         "goodPercent": 98
       },
       "CLS": {
-        "count": 168,
-        "average": 0.03433928571428572,
+        "count": 174,
+        "average": 0.0331551724137931,
         "unit": "",
         "ratings": {
-          "good": 140,
+          "good": 146,
           "needs-improvement": 25,
           "poor": 3
         },
-        "goodPercent": 83
+        "goodPercent": 84
       },
       "INP": {
         "count": 90,
