@@ -1,21 +1,5 @@
 [
   {
-    "timestamp": "2025-12-09T00:00:00.000Z",
-    "date": "2025-12-09",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-12-03",
-      "end": "2025-12-09"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
     "timestamp": "2025-12-10T00:00:00.000Z",
     "date": "2025-12-10",
     "dataState": "final",
@@ -5837,19 +5821,35 @@
       "totalImpressions": 165,
       "averageCTR": 0,
       "averagePosition": 18.4
+    }
+  },
+  {
+    "timestamp": "2026-12-09T00:00:00.000Z",
+    "date": "2026-12-09",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-12-03",
+      "end": "2026-12-09"
     },
-    "collectedAt": "2026-12-10T21:45:34.380Z",
+    "summary": {
+      "totalClicks": 0,
+      "totalImpressions": 163,
+      "averageCTR": 0,
+      "averagePosition": 18.5
+    },
+    "collectedAt": "2026-12-11T22:44:41.153Z",
     "detailCoverage": {
       "queries": {
         "rowCount": 4,
         "clicks": 0,
-        "impressions": 18,
-        "impressionShare": 10.9
+        "impressions": 15,
+        "impressionShare": 9.2
       },
       "pages": {
         "rowCount": 9,
         "clicks": 0,
-        "impressions": 167,
+        "impressions": 165,
         "impressionShare": 101.2
       }
     },
@@ -5857,16 +5857,9 @@
       {
         "query": "git gateway",
         "clicks": 0,
-        "impressions": 8,
+        "impressions": 6,
         "ctr": 0,
-        "position": 5.8
-      },
-      {
-        "query": "tailscale for internal dashboards",
-        "clicks": 0,
-        "impressions": 5,
-        "ctr": 0,
-        "position": 14.2
+        "position": 5.3
       },
       {
         "query": "netlify git gateway",
@@ -5874,6 +5867,13 @@
         "impressions": 4,
         "ctr": 0,
         "position": 8.3
+      },
+      {
+        "query": "tailscale for internal dashboards",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 13.8
       },
       {
         "query": "gateway notes netlify",
@@ -5887,44 +5887,44 @@
       {
         "page": "https://dylanbochman.com/blog/2026-01-15-decap-cms-netlify-setup-guide",
         "clicks": 0,
-        "impressions": 68,
+        "impressions": 70,
         "ctr": 0,
-        "position": 21.3
+        "position": 21.2
       },
       {
         "page": "https://dylanbochman.com/blog/2026-01-25-dotfiles-for-ai-assisted-development",
         "clicks": 0,
-        "impressions": 40,
+        "impressions": 39,
         "ctr": 0,
         "position": 16.3
       },
       {
         "page": "https://dylanbochman.com/blog/2026-06-21-disk-utility-said-it-fixed-my-mac",
         "clicks": 0,
-        "impressions": 19,
+        "impressions": 20,
         "ctr": 0,
-        "position": 7.5
+        "position": 7.4
       },
       {
         "page": "https://dylanbochman.com/blog/2026-08-09-the-smallest-useful-tailscale-setup",
         "clicks": 0,
-        "impressions": 13,
+        "impressions": 11,
         "ctr": 0,
-        "position": 13.4
-      },
-      {
-        "page": "https://dylanbochman.com/",
-        "clicks": 0,
-        "impressions": 8,
-        "ctr": 0,
-        "position": 6.8
+        "position": 14.2
       },
       {
         "page": "https://dylanbochman.com/projects/retry-storm-simulator",
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 8,
         "ctr": 0,
-        "position": 52.3
+        "position": 46.6
+      },
+      {
+        "page": "https://dylanbochman.com/",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 7
       },
       {
         "page": "https://dylanbochman.com/blog",
@@ -5943,9 +5943,9 @@
       {
         "page": "https://dylanbochman.com/blog/2026-10-24-taking-control-of-a-samsung-frame",
         "clicks": 0,
-        "impressions": 3,
+        "impressions": 2,
         "ctr": 0,
-        "position": 9.3
+        "position": 8.5
       }
     ]
   }
