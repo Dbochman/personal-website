@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "collectedAt": "2026-12-10T21:45:44.207Z",
+  "collectedAt": "2026-12-11T22:44:43.288Z",
   "timeZone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
-    "endDate": "2026-12-08"
+    "endDate": "2026-12-09"
   },
   "source": "GA4 date + pagePath; completed property-timezone days",
   "notes": "Page views are additive. Sessions/users can overlap across posts and days. Empty pages means no activity reported by GA4, not proof tracking was active.",
@@ -9588,6 +9588,24 @@
       "pages": [
         {
           "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "pageViews": 3,
+      "pages": [
+        {
+          "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
+          "pageViews": 2,
+          "sessions": 2,
+          "users": 2
+        },
+        {
+          "page": "/blog/2026-02-24-openclaw-the-home-agent",
           "pageViews": 1,
           "sessions": 1,
           "users": 1
