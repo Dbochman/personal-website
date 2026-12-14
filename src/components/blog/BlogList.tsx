@@ -99,7 +99,7 @@ export function BlogList({ posts, featuredSlug }: BlogListProps) {
   }, [posts, featuredSlug, active, searchTerm, selectedTags, selectedAuthor, sortOption]);
 
   const handleTagClick = (tag: string) => {
-    const currentTags = new URLSearchParams(window.location.search).getAll('tag');
+    const { tags: currentTags } = readBlogFilters(new URLSearchParams(window.location.search));
     const isSelected = currentTags.includes(tag);
     if (!isSelected) pendingTagRef.current = tag;
     updateFilter('tag', isSelected ? currentTags.filter(value => value !== tag) : [...currentTags, tag]);
