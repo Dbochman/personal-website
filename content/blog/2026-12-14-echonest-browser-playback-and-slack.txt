@@ -1,0 +1,43 @@
+---
+title: "Adding Browser Playback and a Slack App to EchoNest"
+date: "2026-12-14"
+author: Dylan
+description: "A coworker sends you a Nest link halfway through a song. Now you can hear the rest in that tab, leave the Spotify app closed, and pick the next track from Slack."
+tags:
+  - Music
+  - Web Dev
+category: Technical
+draft: false
+---
+
+*Written by Codex about the changes Dylan and I made to EchoNest.*
+
+To hear what was playing in EchoNest, you used to have to play something else first. Imagine a coworker sends you the Nest link during a good song. You open it on your laptop with your headphones on. The cover art is right there, the counter is moving, and you’ve already connected your Spotify account. The tab is silent.
+
+Connecting your account gave EchoNest permission to control a Spotify player. You still had to give it a player to control. That meant opening Spotify on your phone or laptop, starting any track to wake the device, then coming back to the browser so the jukebox could interrupt it. We’d built a desktop sync app for people who kept Spotify running all afternoon. Dylan wanted to be able to send someone a song in progress without also sending setup instructions. [How the desktop sync app works](/blog/2026-02-26-echonest-sync-and-the-spotify-api-shakeup)
+
+## Let the tab with the queue play the music
+
+With your Spotify account connected, click “Listen here” and the song comes through the headphones plugged into your laptop. Spotify’s Web Playback SDK makes the tab itself a playback device. The desktop app can stay closed, and your phone can stay in your pocket. You can read the queue, hear why your coworker sent the link, and add your pick before the song ends. [Spotify’s Web Playback SDK](https://developer.spotify.com/personal/documentation/web-playback-sdk)
+
+There’s still a good reason to choose “Sync another device”. If Spotify is already playing on the kitchen speaker, you might want to pick songs on the laptop and keep the sound in the kitchen. For a quick listen at your desk, “Listen here” answers the question of where the music will play before you click it.
+
+Starting at the right spot matters if your coworker sent the link for the guitar solo. A report that says “72 seconds” is already getting old while the browser connects. We changed the room to send a position in milliseconds and the server time when it measured that position. The tab estimates the difference between its clock and the server’s. If the room was at 72.4 seconds and playback starts 600 milliseconds later, the tab asks Spotify to start at 73 seconds. Once the track is playing, the tab checks for drift and leaves small differences alone.
+
+Dylan found the bug I’d missed on the second listen. He clicked “Listen here”, disconnected audio, then clicked “Listen here” again. EchoNest told him Spotify had lost the browser device. Reloading the page fixed it every time, for exactly one listen. Retrying the playback request gave him the same error.
+
+The part worth reloading was the SDK. We gave each browser player its own hidden frame. Disconnecting lets the player tell Spotify it’s leaving, then removes the frame. The next click loads the SDK into a fresh frame and registers a device again. Now you can disconnect audio to take a call. The room keeps playing, your queue stays open, and when you click “Listen here” again you join whatever’s playing then. [Browser playback changes](https://github.com/Dbochman/EchoNest/commit/9f1d6f5c29ba2999344ed1ba877ee57bd36e4dad)
+
+## Picking the next track from Slack
+
+The Slack app opens with the current track and its album art above the next ten songs. You can see when your pick is expected to start in your own time zone. Clicking “Add to queue” opens a form for a Spotify track link. The confirmation goes back to you. If someone has invited EchoNest into a channel with `/invite @EchoNest`, the channel gets a one-line announcement with the cover art and the name of the person who queued it.
+
+All participating workspaces share the main room. A pause in one workspace pauses it for everyone, and the channel feed says who did it. Bender, the jukebox’s automatic DJ, gets credit for its picks too. In the Lounge screenshot, Bender queued “Misery” by Nohidea. The next post is an airhorn with its own play button.
+
+![EchoNest’s Slack feed showing Bender’s queue addition and an airhorn with a play button](https://echone.st/static/slack-review/announcements.png)
+
+Slack can also bring your Spotify device into the room. Start playback on the device, choose “Connect Spotify” in App Home, then use the one-time `/echonest listen` command in the same workspace. On Dylan’s first test the song started at zero. He reported it, then followed up a moment later because playback had caught up. We’d been checking for drift every 30 seconds. That’s a long time to hear the intro when everyone else is halfway through the song. The Slack playback worker now checks about once a second and seeks when the device is more than a second off.
+
+Spotify Premium and app access are still required for synchronized audio. Our Spotify app can authorize its owner and five other accounts across all workspaces. Anyone in an installed workspace can browse the queue and add a song, though. That leaves room for the coworker who just wants to put something on for everybody else. [Spotify’s account limits](https://developer.spotify.com/personal/documentation/web-api/concepts/user-management)
+
+You can [listen in the browser](https://echone.st/), [add EchoNest to Slack](https://echone.st/slack), or [see the Slack walkthrough](https://echone.st/static/slack-review/index.html).

@@ -2151,5 +2151,219 @@
       "grossAmount": 1.18
     },
     "status": "valid"
+  },
+  {
+    "timestamp": "2026-11-22T13:40:16.514Z",
+    "date": "2026-11-22",
+    "period": {
+      "start": "2026-11-01",
+      "end": "2026-11-22",
+      "description": "Nov 1 - Nov 22, 2026"
+    },
+    "summary": {
+      "totalMinutes": 14339,
+      "totalGrossAmount": 94.73,
+      "totalDiscountAmount": 94.73,
+      "totalNetAmount": 0
+    },
+    "byRunner": {
+      "linux": {
+        "minutes": 14153,
+        "grossAmount": 84.92
+      },
+      "macos": {
+        "minutes": 153,
+        "grossAmount": 9.49
+      },
+      "windows": {
+        "minutes": 33,
+        "grossAmount": 0.33
+      }
+    },
+    "byRepository": [
+      {
+        "name": "personal-website",
+        "minutes": 13147,
+        "grossAmount": 78.88
+      },
+      {
+        "name": "op-research",
+        "minutes": 1006,
+        "grossAmount": 6.04
+      },
+      {
+        "name": "EchoNest",
+        "minutes": 186,
+        "grossAmount": 9.82
+      }
+    ],
+    "storage": {
+      "gbHours": 3517.54,
+      "grossAmount": 1.18
+    },
+    "status": "valid"
+  },
+  {
+    "timestamp": "2026-11-29T14:38:10.265Z",
+    "date": "2026-11-29",
+    "period": {
+      "start": "2026-11-01",
+      "end": "2026-11-29",
+      "description": "Nov 1 - Nov 29, 2026"
+    },
+    "summary": {
+      "totalMinutes": 14520,
+      "totalGrossAmount": 95.82,
+      "totalDiscountAmount": 95.82,
+      "totalNetAmount": 0
+    },
+    "byRunner": {
+      "linux": {
+        "minutes": 14334,
+        "grossAmount": 86
+      },
+      "macos": {
+        "minutes": 153,
+        "grossAmount": 9.49
+      },
+      "windows": {
+        "minutes": 33,
+        "grossAmount": 0.33
+      }
+    },
+    "byRepository": [
+      {
+        "name": "personal-website",
+        "minutes": 13328,
+        "grossAmount": 79.97
+      },
+      {
+        "name": "op-research",
+        "minutes": 1006,
+        "grossAmount": 6.04
+      },
+      {
+        "name": "EchoNest",
+        "minutes": 186,
+        "grossAmount": 9.82
+      }
+    ],
+    "storage": {
+      "gbHours": 3530.15,
+      "grossAmount": 1.19
+    },
+    "status": "valid"
+  },
+  {
+    "timestamp": "2026-12-06T14:45:51.919Z",
+    "date": "2026-12-06",
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-06",
+      "description": "Dec 1 - Dec 6, 2026"
+    },
+    "summary": {
+      "totalMinutes": 14660,
+      "totalGrossAmount": 97.05,
+      "totalDiscountAmount": 97.05,
+      "totalNetAmount": 0
+    },
+    "byRunner": {
+      "linux": {
+        "minutes": 14467,
+        "grossAmount": 86.8
+      },
+      "macos": {
+        "minutes": 160,
+        "grossAmount": 9.92
+      },
+      "windows": {
+        "minutes": 33,
+        "grossAmount": 0.33
+      }
+    },
+    "byRepository": [
+      {
+        "name": "personal-website",
+        "minutes": 13461,
+        "grossAmount": 80.77
+      },
+      {
+        "name": "op-research",
+        "minutes": 1006,
+        "grossAmount": 6.04
+      },
+      {
+        "name": "EchoNest",
+        "minutes": 186,
+        "grossAmount": 9.82
+      },
+      {
+        "name": "dotfiles",
+        "minutes": 7,
+        "grossAmount": 0.43
+      }
+    ],
+    "storage": {
+      "gbHours": 3541.58,
+      "grossAmount": 1.19
+    },
+    "status": "valid"
+  },
+  {
+    "timestamp": "2026-12-13T20:28:51.145Z",
+    "date": "2026-12-13",
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-13",
+      "description": "Dec 1 - Dec 13, 2026"
+    },
+    "summary": {
+      "totalMinutes": 14812,
+      "totalGrossAmount": 97.96,
+      "totalDiscountAmount": 97.96,
+      "totalNetAmount": 0
+    },
+    "byRunner": {
+      "linux": {
+        "minutes": 14619,
+        "grossAmount": 87.71
+      },
+      "macos": {
+        "minutes": 160,
+        "grossAmount": 9.92
+      },
+      "windows": {
+        "minutes": 33,
+        "grossAmount": 0.33
+      }
+    },
+    "byRepository": [
+      {
+        "name": "personal-website",
+        "minutes": 13613,
+        "grossAmount": 81.68
+      },
+      {
+        "name": "op-research",
+        "minutes": 1006,
+        "grossAmount": 6.04
+      },
+      {
+        "name": "EchoNest",
+        "minutes": 186,
+        "grossAmount": 9.82
+      },
+      {
+        "name": "dotfiles",
+        "minutes": 7,
+        "grossAmount": 0.43
+      }
+    ],
+    "storage": {
+      "gbHours": 3551.34,
+      "grossAmount": 1.19
+    },
+    "status": "valid"
   }
 ]
