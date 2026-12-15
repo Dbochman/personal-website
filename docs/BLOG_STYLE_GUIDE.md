@@ -253,16 +253,17 @@ image: ""
 
 ### Tags to Consider
 
-Prefer an existing filter label exactly as written instead of introducing a synonym.
+Use an existing filter label exactly as written. Choose topics that help readers find another published post on the same subject.
 
 - AI
 - Architecture
 - CI/CD
+- Home Automation
 - Incident Management
 - Meta
 - Music
 - Performance
-- Python
+- Reliability
 - Security
 - SRE
 - Tooling
