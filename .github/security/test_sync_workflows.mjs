@@ -61,6 +61,17 @@ test('functional tests cannot be removed to obtain a passing exception run', () 
   assert.match(result.stderr, /Missing required PR validation/);
 });
 
+test('metrics audit mode requires the verified diff output and base classifier', () => {
+  for (const mutate of [
+    text => text.replace('steps.metrics-diff.outputs.metrics_only', 'true'),
+    text => text.replace(/git show .*metrics-diff-check\.py.*python3 -/, 'python3 .github/security/metrics-diff-check.py'),
+  ]) {
+    const result = check(mutate);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Metrics audit policy requires/);
+  }
+});
+
 test('blog syntax check cannot be skipped or made optional', () => {
   for (const flag of ['if: false', 'continue-on-error: true']) {
     const result = check(text => text.replace('      - name: Verify blog-only Markdown\n',

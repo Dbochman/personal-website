@@ -19,6 +19,18 @@ required `test` checking and administrator enforcement remain in place. Concurre
 exports are serialized. A PR blocked by a newer main revision needs its branch
 updated and checks rerun; failed checks leave it open for inspection.
 
+For a same-repository automation PR, the required check can verify the exact
+GitHub merge tree against its base using the classifier from that base.
+Only changes to existing, regular JSON reports on the generated metrics
+allowlist qualify. Those revisions still run the full audit and suite.
+Low and moderate advisories affecting only development dependencies are
+reported as warnings for those revisions. Production findings, high and
+critical development findings, and audit failures still block publication.
+Every ordinary PR remains subject to the full blocking audit.
+The daily workflow checks the public GA4 files and reports freshness or
+endpoint failures through its existing analytics incident when the published
+data is over 48 hours old or its freshness cannot be verified.
+
 ### Dependency audit disposition
 
 `scripts/audit-dependencies.mjs` runs the full npm audit, including development
