@@ -375,6 +375,19 @@ jobs:
           printf 'Patched build runtime verified: %s\n' "$("$node_bin/node" --version)"
       # END GENERATED PR PREPARE
 
+      - name: Verify generated metrics diff
+        id: metrics-diff
+        if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'automation/metrics-')
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git -c credential.helper= fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git show "$BASE_SHA:.github/security/metrics-diff-check.py" | python3 -
+
       - name: Install dependencies
         run: npm ci
 
@@ -389,6 +402,8 @@ jobs:
           node .github/security/probe.mjs
 
       - name: Security audit
+        env:
+          VERIFIED_METRICS_ONLY: ${{ steps.metrics-diff.outputs.metrics_only }}
         run: node scripts/audit-dependencies.mjs
 
       # Playwright runs the runner's preinstalled Chrome (channel: 'chrome' in

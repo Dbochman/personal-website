@@ -1091,3 +1091,25 @@ runtime paths, raw captures, and authentication material.
   location, ending 2026-11-25T00:00:00Z. It also requires a fingerprint of the
   reviewed source/configuration/content/lockfile scope. Do not refresh the
   fingerprint or expiry without another review. Required checks stay enabled.
+
+## 2026-12-04 — Stale traffic publication
+
+- The November 30 traffic warning traced to blocked publication, not failed GA4
+  collection. Daily collection succeeded December 2 and 3, but metrics PRs #386
+  and #387 failed the required dependency audit. PR #387 contains daily blog
+  coverage through December 1. A green collection run only proves collection
+  and PR creation; check the resulting PR and deployment to confirm freshness.
+- Prepared dependency fixes on `fix/analytics-publishing-dependencies` in a
+  separate worktree, preserving existing package-file edits in the main checkout.
+  Updated glob/minimatch overrides and refreshed cross-spawn/React Router within
+  their existing major versions. The audit passes with zero findings and no
+  exceptions. No publishing, protection or audit policy was changed.
+- After the fix is reviewed and merged, update the latest metrics PR from main
+  and pass its required checks before protected auto-merge/deployment. Prefer
+  the newest report; merging an older snapshot afterward could regress coverage.
+  Owner subsequently authorized commit/push, the fix PR and merge after passing
+  checks, followed by traffic publication through the protected workflow.
+- Validation: clean lockfile install; audit with zero findings; lint/typechecks;
+  312 unit tests; 17 audit, publishing and daily-export tests; full production
+  build with 53 prerendered routes; hard bundle budgets; 32 browser smoke tests.
+  The existing 600 KiB soft chunk warning remains (largest chunk: 629.2 KiB).

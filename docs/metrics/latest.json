@@ -1,19 +1,19 @@
 {
-  "generated": "2026-11-30T18:00:36.997Z",
+  "generated": "2026-12-15T00:08:32.517Z",
   "searchConsole": {
-    "lastCheck": "2026-11-30T17:59:50.087Z",
-    "clicks": 2,
-    "impressions": 111,
-    "averageCTR": 1.8,
-    "averagePosition": 17.2
+    "lastCheck": "2026-12-15T00:07:59.276Z",
+    "clicks": 0,
+    "impressions": 91,
+    "averageCTR": 0,
+    "averagePosition": 9.1
   },
   "analytics": {
-    "lastCheck": "2026-11-30T18:00:36.281Z",
-    "sessions_7d": 564,
-    "users_7d": 564,
-    "pageviews_7d": 588,
-    "avgSessionDuration": 4,
-    "bounceRate": 0.89,
+    "lastCheck": "2026-12-15T00:08:32.099Z",
+    "sessions_7d": 526,
+    "users_7d": 521,
+    "pageviews_7d": 556,
+    "avgSessionDuration": 6,
+    "bounceRate": 0.86,
     "topPages": [
       {
         "page": "/",
@@ -21,78 +21,78 @@
       },
       {
         "page": "/blog",
-        "pageViews": 94
+        "pageViews": 97
       },
       {
         "page": "/runbook",
-        "pageViews": 58
+        "pageViews": 61
       },
       {
         "page": "/projects/incident-command-diagrams",
-        "pageViews": 48
+        "pageViews": 47
       },
       {
         "page": "/projects/retry-storm-simulator",
-        "pageViews": 43
+        "pageViews": 47
       }
     ]
   },
   "webVitals": {
-    "lastCheck": "2026-11-30T18:00:36.281Z",
+    "lastCheck": "2026-12-15T00:08:32.099Z",
     "source": "rum",
     "metrics": {
       "TTFB": {
-        "count": 753,
-        "average": 183.09561752988049,
+        "count": 646,
+        "average": 129.25541795665634,
         "unit": "ms",
         "ratings": {
-          "good": 713,
-          "needs-improvement": 17,
-          "poor": 23
+          "good": 620,
+          "needs-improvement": 14,
+          "poor": 12
         },
-        "goodPercent": 95
+        "goodPercent": 96
       },
       "FCP": {
-        "count": 579,
-        "average": 513.1692573402418,
+        "count": 501,
+        "average": 400.5189620758483,
         "unit": "ms",
         "ratings": {
-          "good": 543,
-          "needs-improvement": 15,
-          "poor": 21
+          "good": 480,
+          "needs-improvement": 11,
+          "poor": 10
         },
-        "goodPercent": 94
+        "goodPercent": 96
       },
       "LCP": {
-        "count": 368,
-        "average": 585.5,
+        "count": 335,
+        "average": 560.2089552238806,
         "unit": "ms",
         "ratings": {
-          "good": 366,
+          "good": 333,
           "needs-improvement": 1,
           "poor": 1
         },
         "goodPercent": 99
       },
       "CLS": {
-        "count": 389,
-        "average": 0.04770694087403599,
+        "count": 356,
+        "average": 0.04136797752808989,
         "unit": "",
         "ratings": {
-          "good": 285,
-          "needs-improvement": 102,
+          "good": 271,
+          "needs-improvement": 83,
           "poor": 2
         },
-        "goodPercent": 73
+        "goodPercent": 76
       },
       "INP": {
-        "count": 145,
-        "average": 79.55862068965517,
+        "count": 149,
+        "average": 88.21476510067114,
         "unit": "ms",
         "ratings": {
-          "good": 136,
-          "needs-improvement": 9,
-          "poor": 0
+          "good": 140,
+          "needs-improvement": 8,
+          "poor": 1
         },
         "goodPercent": 94
       }
