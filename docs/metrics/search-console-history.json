@@ -1,21 +1,5 @@
 [
   {
-    "timestamp": "2025-12-12T00:00:00.000Z",
-    "date": "2025-12-12",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-12-06",
-      "end": "2025-12-12"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
     "timestamp": "2025-12-13T00:00:00.000Z",
     "date": "2025-12-13",
     "dataState": "final",
@@ -5837,20 +5821,36 @@
       "totalImpressions": 94,
       "averageCTR": 0,
       "averagePosition": 9.7
+    }
+  },
+  {
+    "timestamp": "2026-12-12T00:00:00.000Z",
+    "date": "2026-12-12",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-12-06",
+      "end": "2026-12-12"
     },
-    "collectedAt": "2026-12-13T20:29:02.169Z",
+    "summary": {
+      "totalClicks": 0,
+      "totalImpressions": 91,
+      "averageCTR": 0,
+      "averagePosition": 9.1
+    },
+    "collectedAt": "2026-12-15T00:07:59.276Z",
     "detailCoverage": {
       "queries": {
-        "rowCount": 4,
+        "rowCount": 3,
         "clicks": 0,
         "impressions": 11,
-        "impressionShare": 11.7
+        "impressionShare": 12.1
       },
       "pages": {
         "rowCount": 9,
         "clicks": 0,
-        "impressions": 96,
-        "impressionShare": 102.1
+        "impressions": 93,
+        "impressionShare": 102.2
       }
     },
     "topQueries": [
@@ -5862,55 +5862,48 @@
         "position": 5.6
       },
       {
-        "query": "netlify git gateway",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 8
-      },
-      {
         "query": "tailscale for internal dashboards",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 5,
         "ctr": 0,
-        "position": 16
+        "position": 16.6
       },
       {
-        "query": "gateway notes netlify",
+        "query": "netlify git gateway",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 43
+        "position": 8
       }
     ],
     "topPages": [
       {
         "page": "https://dylanbochman.com/blog/2026-01-15-decap-cms-netlify-setup-guide",
         "clicks": 0,
-        "impressions": 39,
+        "impressions": 33,
         "ctr": 0,
-        "position": 11.2
+        "position": 10.8
       },
       {
         "page": "https://dylanbochman.com/blog/2026-06-21-disk-utility-said-it-fixed-my-mac",
         "clicks": 0,
-        "impressions": 24,
+        "impressions": 26,
         "ctr": 0,
-        "position": 7.3
+        "position": 7
       },
       {
         "page": "https://dylanbochman.com/blog/2026-01-25-dotfiles-for-ai-assisted-development",
         "clicks": 0,
-        "impressions": 15,
+        "impressions": 14,
         "ctr": 0,
-        "position": 7.3
+        "position": 7.1
       },
       {
         "page": "https://dylanbochman.com/blog/2026-08-09-the-smallest-useful-tailscale-setup",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 8,
         "ctr": 0,
-        "position": 13.4
+        "position": 14.8
       },
       {
         "page": "https://dylanbochman.com/",
@@ -5936,9 +5929,9 @@
       {
         "page": "https://dylanbochman.com/blog/2026-01-09-adding-a-cms-to-a-static-site/",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 1,
         "ctr": 0,
-        "position": 23.5
+        "position": 4
       },
       {
         "page": "https://dylanbochman.com/projects/retry-storm-simulator",
