@@ -87,6 +87,29 @@ describe('BlogList', () => {
     expect(screen.getAllByText('SRE').length).toBeGreaterThan(0);
   });
 
+  it.each([
+    ['Spotify', 'Music'],
+    ['Slack', 'Music'],
+    ['Python', 'Music'],
+    ['Privacy', 'Home Automation'],
+  ])('opens an old %s link and lets the reader deselect %s', (oldTag, currentTag) => {
+    window.history.replaceState({}, '', `/blog?tag=${oldTag}&sort=oldest`);
+    const posts = [
+      { ...mockPosts[0], tags: [currentTag] },
+      mockPosts[1],
+    ];
+    renderWithRouter(<BlogList posts={posts} />);
+
+    const selected = screen.getByRole('button', { name: currentTag, pressed: true });
+    expect(screen.getByText('First Post')).toBeInTheDocument();
+    expect(screen.queryByText('Second Post')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: oldTag })).not.toBeInTheDocument();
+
+    fireEvent.click(selected);
+    expect(window.location.search).toBe('?sort=oldest');
+    expect(screen.getByText('Second Post')).toBeInTheDocument();
+  });
+
   it('filters posts by tag when clicked', () => {
     renderWithRouter(<BlogList posts={mockPosts} />);
 
