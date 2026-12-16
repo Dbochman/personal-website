@@ -1,21 +1,5 @@
 [
   {
-    "timestamp": "2025-12-14T00:00:00.000Z",
-    "date": "2025-12-14",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-12-08",
-      "end": "2025-12-14"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
     "timestamp": "2025-12-15T00:00:00.000Z",
     "date": "2025-12-15",
     "dataState": "final",
@@ -5837,87 +5821,96 @@
       "totalImpressions": 84,
       "averageCTR": 0,
       "averagePosition": 8.3
+    }
+  },
+  {
+    "timestamp": "2026-12-14T00:00:00.000Z",
+    "date": "2026-12-14",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-12-08",
+      "end": "2026-12-14"
     },
-    "collectedAt": "2026-12-16T01:48:37.658Z",
+    "summary": {
+      "totalClicks": 0,
+      "totalImpressions": 86,
+      "averageCTR": 0,
+      "averagePosition": 9.1
+    },
+    "collectedAt": "2026-12-16T16:35:18.104Z",
     "detailCoverage": {
       "queries": {
-        "rowCount": 3,
+        "rowCount": 2,
         "clicks": 0,
-        "impressions": 9,
-        "impressionShare": 10.7
+        "impressions": 10,
+        "impressionShare": 11.6
       },
       "pages": {
-        "rowCount": 8,
+        "rowCount": 9,
         "clicks": 0,
-        "impressions": 85,
+        "impressions": 87,
         "impressionShare": 101.2
       }
     },
     "topQueries": [
+      {
+        "query": "tailscale for internal dashboards",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 15.5
+      },
       {
         "query": "git gateway",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
         "position": 5
-      },
-      {
-        "query": "tailscale for internal dashboards",
-        "clicks": 0,
-        "impressions": 4,
-        "ctr": 0,
-        "position": 17.3
-      },
-      {
-        "query": "netlify git gateway",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
       }
     ],
     "topPages": [
       {
         "page": "https://dylanbochman.com/blog/2026-01-15-decap-cms-netlify-setup-guide",
         "clicks": 0,
-        "impressions": 30,
+        "impressions": 31,
         "ctr": 0,
-        "position": 9.4
+        "position": 10.3
       },
       {
         "page": "https://dylanbochman.com/blog/2026-06-21-disk-utility-said-it-fixed-my-mac",
         "clicks": 0,
-        "impressions": 23,
+        "impressions": 21,
         "ctr": 0,
         "position": 7.3
       },
       {
         "page": "https://dylanbochman.com/blog/2026-01-25-dotfiles-for-ai-assisted-development",
         "clicks": 0,
-        "impressions": 16,
+        "impressions": 15,
         "ctr": 0,
-        "position": 6.4
+        "position": 6.3
       },
       {
         "page": "https://dylanbochman.com/blog/2026-08-09-the-smallest-useful-tailscale-setup",
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 11,
         "ctr": 0,
-        "position": 14.3
-      },
-      {
-        "page": "https://dylanbochman.com/",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 2.7
+        "position": 12.9
       },
       {
         "page": "https://dylanbochman.com/blog/2026-10-24-taking-control-of-a-samsung-frame",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
-        "position": 8
+        "position": 7
+      },
+      {
+        "page": "https://dylanbochman.com/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 2.5
       },
       {
         "page": "https://dylanbochman.com/blog",
@@ -5932,6 +5925,13 @@
         "impressions": 1,
         "ctr": 0,
         "position": 7
+      },
+      {
+        "page": "https://dylanbochman.com/blog/2026-02-04-echonest-collaborative-music-queue",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 29
       }
     ]
   }
