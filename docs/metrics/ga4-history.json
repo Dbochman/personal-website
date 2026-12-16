@@ -35546,102 +35546,114 @@
     }
   },
   {
-    "timestamp": "2026-12-16T01:49:08.597Z",
+    "timestamp": "2026-12-16T16:35:55.542Z",
     "date": "2026-12-16",
     "period": {
       "description": "Last 7 completed days",
-      "startDate": "2026-12-07",
-      "endDate": "2026-12-13",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-14",
       "windowDays": 7,
       "dataState": "finalized"
     },
     "summary": {
-      "sessions": 650,
-      "users": 645,
-      "pageViews": 684,
-      "averageSessionDuration": 6,
-      "bounceRate": 0.85
+      "sessions": 1358,
+      "users": 1346,
+      "pageViews": 1440,
+      "averageSessionDuration": 9,
+      "bounceRate": 0.87
     },
     "topPages": [
       {
-        "page": "/",
-        "sessions": 137,
-        "users": 135,
-        "pageViews": 141
+        "page": "/blog",
+        "sessions": 204,
+        "users": 202,
+        "pageViews": 265
       },
       {
-        "page": "/blog",
-        "sessions": 99,
-        "users": 99,
-        "pageViews": 125
+        "page": "/",
+        "sessions": 232,
+        "users": 228,
+        "pageViews": 237
       },
       {
         "page": "/runbook",
-        "sessions": 81,
-        "users": 81,
-        "pageViews": 81
+        "sessions": 153,
+        "users": 154,
+        "pageViews": 154
       },
       {
         "page": "/projects/incident-command-diagrams",
-        "sessions": 53,
-        "users": 53,
-        "pageViews": 53
+        "sessions": 137,
+        "users": 137,
+        "pageViews": 137
       },
       {
         "page": "/projects/retry-storm-simulator",
-        "sessions": 43,
-        "users": 43,
-        "pageViews": 53
+        "sessions": 106,
+        "users": 106,
+        "pageViews": 130
       },
       {
         "page": "/projects/slo-tool",
-        "sessions": 39,
-        "users": 39,
-        "pageViews": 39
-      },
-      {
-        "page": "/blog/2026-10-24-taking-control-of-a-samsung-frame",
-        "sessions": 30,
-        "users": 30,
-        "pageViews": 30
+        "sessions": 94,
+        "users": 94,
+        "pageViews": 94
       },
       {
         "page": "/projects",
-        "sessions": 29,
-        "users": 27,
-        "pageViews": 26
+        "sessions": 70,
+        "users": 66,
+        "pageViews": 66
       },
       {
         "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
-        "sessions": 26,
-        "users": 26,
-        "pageViews": 25
+        "sessions": 61,
+        "users": 61,
+        "pageViews": 60
       },
       {
         "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
-        "sessions": 21,
-        "users": 21,
-        "pageViews": 21
+        "sessions": 48,
+        "users": 48,
+        "pageViews": 48
+      },
+      {
+        "page": "/projects/oncall-coverage",
+        "sessions": 48,
+        "users": 48,
+        "pageViews": 48
       }
     ],
     "blogPages": [
       {
-        "page": "/blog/2026-10-24-taking-control-of-a-samsung-frame",
-        "sessions": 30,
-        "users": 30,
-        "pageViews": 30
-      },
-      {
         "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
-        "sessions": 26,
-        "users": 26,
-        "pageViews": 25
+        "sessions": 61,
+        "users": 61,
+        "pageViews": 60
       },
       {
         "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
-        "sessions": 21,
-        "users": 21,
-        "pageViews": 21
+        "sessions": 48,
+        "users": 48,
+        "pageViews": 48
+      },
+      {
+        "page": "/blog/2026-12-14-echonest-browser-playback-and-slack",
+        "sessions": 43,
+        "users": 43,
+        "pageViews": 42
+      },
+      {
+        "page": "/blog/2026-10-24-taking-control-of-a-samsung-frame",
+        "sessions": 32,
+        "users": 32,
+        "pageViews": 32
+      },
+      {
+        "page": "/blog/2026-03-31-axios-supply-chain-attack",
+        "sessions": 15,
+        "users": 15,
+        "pageViews": 15
       },
       {
         "page": "/blog/2026-01-getting-started-with-sre",
@@ -35650,16 +35662,10 @@
         "pageViews": 7
       },
       {
-        "page": "/blog/2026-03-31-axios-supply-chain-attack",
-        "sessions": 6,
-        "users": 6,
-        "pageViews": 6
-      },
-      {
         "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
         "sessions": 7,
         "users": 6,
-        "pageViews": 6
+        "pageViews": 7
       },
       {
         "page": "/blog/2025-01-07-adventures-in-ai-assisted-web-development",
@@ -35681,9 +35687,9 @@
       },
       {
         "page": "/blog/2026-02-24-openclaw-the-home-agent",
-        "sessions": 2,
-        "users": 2,
-        "pageViews": 2
+        "sessions": 1,
+        "users": 1,
+        "pageViews": 1
       },
       {
         "page": "/blog/2026-06-21-disk-utility-said-it-fixed-my-mac",
@@ -35695,37 +35701,33 @@
     "deviceBreakdown": [
       {
         "device": "desktop",
-        "sessions": 462,
-        "users": 457
+        "sessions": 946,
+        "users": 934
       },
       {
         "device": "mobile",
-        "sessions": 188,
-        "users": 188
+        "sessions": 412,
+        "users": 412
       }
     ],
     "trafficSources": {
       "channels": [
         {
           "channel": "Direct",
-          "sessions": 619,
-          "users": 614
+          "sessions": 1310,
+          "users": 1300
         }
       ],
       "sources": [
         {
           "source": "(direct)",
           "medium": "(none)",
-          "sessions": 619,
-          "users": 614
+          "sessions": 1310,
+          "users": 1300
         }
       ]
     },
     "dailySessions": [
-      {
-        "date": "2026-11-14",
-        "sessions": 62
-      },
       {
         "date": "2026-11-15",
         "sessions": 80
@@ -35841,6 +35843,10 @@
       {
         "date": "2026-12-13",
         "sessions": 90
+      },
+      {
+        "date": "2026-12-14",
+        "sessions": 696
       }
     ],
     "sessionAnomaly": {
@@ -35848,88 +35854,88 @@
       "isAnomaly": false,
       "severity": null,
       "reason": "Latest sessions are within guarded thresholds",
-      "message": "Sessions normal on 2026-12-13: 90 vs same-weekday median 85.5",
-      "observedDate": "2026-12-13",
-      "observedSessions": 90,
-      "baselineSessions": 85.5,
+      "message": "Sessions normal on 2026-12-14: 696 vs same-weekday median 97.5",
+      "observedDate": "2026-12-14",
+      "observedSessions": 696,
+      "baselineSessions": 97.5,
       "baselineDates": [
-        "2026-12-06",
-        "2026-11-29",
-        "2026-11-22",
-        "2026-11-15"
+        "2026-12-07",
+        "2026-11-30",
+        "2026-11-23",
+        "2026-11-16"
       ],
-      "absoluteDrop": -4.5,
-      "percentageDrop": -5.3,
+      "absoluteDrop": -598.5,
+      "percentageDrop": -613.8,
       "confidence": "high",
       "basis": "human-sessions"
     },
     "webVitals": {
       "TTFB": {
-        "count": 737,
-        "average": 126.20488466757124,
+        "count": 1702,
+        "average": 82.62514688601645,
         "unit": "ms",
         "ratings": {
-          "good": 706,
-          "needs-improvement": 14,
-          "poor": 13
+          "good": 1669,
+          "needs-improvement": 15,
+          "poor": 14
         },
-        "goodPercent": 96
+        "goodPercent": 98
       },
       "FCP": {
-        "count": 566,
-        "average": 392.7985865724382,
+        "count": 1319,
+        "average": 313.095526914329,
         "unit": "ms",
         "ratings": {
-          "good": 542,
+          "good": 1294,
           "needs-improvement": 11,
-          "poor": 11
+          "poor": 12
         },
-        "goodPercent": 96
+        "goodPercent": 98
       },
       "LCP": {
-        "count": 377,
-        "average": 550.4031830238727,
+        "count": 925,
+        "average": 542.145945945946,
         "unit": "ms",
         "ratings": {
-          "good": 374,
+          "good": 922,
           "needs-improvement": 0,
           "poor": 1
         },
-        "goodPercent": 99
+        "goodPercent": 100
       },
       "CLS": {
-        "count": 400,
-        "average": 0.0431225,
+        "count": 967,
+        "average": 0.046136504653567736,
         "unit": "",
         "ratings": {
-          "good": 299,
-          "needs-improvement": 96,
-          "poor": 3
+          "good": 715,
+          "needs-improvement": 239,
+          "poor": 11
         },
-        "goodPercent": 75
+        "goodPercent": 74
       },
       "INP": {
-        "count": 166,
-        "average": 79.32530120481928,
+        "count": 410,
+        "average": 77.52195121951219,
         "unit": "ms",
         "ratings": {
-          "good": 155,
-          "needs-improvement": 9,
+          "good": 390,
+          "needs-improvement": 18,
           "poor": 0
         },
-        "goodPercent": 93
+        "goodPercent": 95
       }
     },
     "toolInteractions": {
-      "total": 9,
+      "total": 23,
       "byTool": [
         {
           "name": "slo_calculator",
-          "total": 9,
+          "total": 23,
           "actions": [
             {
               "action": "tab_switch",
-              "count": 9
+              "count": 23
             }
           ]
         }
