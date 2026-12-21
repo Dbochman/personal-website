@@ -1,348 +1,5 @@
 [
   {
-    "timestamp": "2026-09-08T10:22:42.631Z",
-    "date": "2026-09-08",
-    "period": {
-      "description": "Last 7 completed days",
-      "startDate": "2026-08-31",
-      "endDate": "2026-09-06",
-      "windowDays": 7,
-      "dataState": "finalized"
-    },
-    "summary": {
-      "sessions": 298,
-      "users": 297,
-      "pageViews": 296,
-      "averageSessionDuration": 30,
-      "bounceRate": 0.84
-    },
-    "topPages": [
-      {
-        "page": "/blog",
-        "sessions": 68,
-        "users": 68,
-        "pageViews": 68
-      },
-      {
-        "page": "/",
-        "sessions": 46,
-        "users": 46,
-        "pageViews": 45
-      },
-      {
-        "page": "/runbook",
-        "sessions": 34,
-        "users": 34,
-        "pageViews": 34
-      },
-      {
-        "page": "/projects",
-        "sessions": 24,
-        "users": 24,
-        "pageViews": 22
-      },
-      {
-        "page": "/projects/slo-tool",
-        "sessions": 22,
-        "users": 22,
-        "pageViews": 22
-      },
-      {
-        "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
-        "sessions": 21,
-        "users": 21,
-        "pageViews": 21
-      },
-      {
-        "page": "/projects/oncall-coverage",
-        "sessions": 21,
-        "users": 21,
-        "pageViews": 21
-      },
-      {
-        "page": "/projects/statuspage-update",
-        "sessions": 21,
-        "users": 21,
-        "pageViews": 21
-      },
-      {
-        "page": "/blog/2026-08-09-the-smallest-useful-tailscale-setup",
-        "sessions": 19,
-        "users": 19,
-        "pageViews": 19
-      },
-      {
-        "page": "/this-page-does-not-exist",
-        "sessions": 9,
-        "users": 9,
-        "pageViews": 9
-      }
-    ],
-    "deviceBreakdown": [
-      {
-        "device": "mobile",
-        "sessions": 201,
-        "users": 201
-      },
-      {
-        "device": "desktop",
-        "sessions": 97,
-        "users": 96
-      }
-    ],
-    "trafficSources": {
-      "channels": [
-        {
-          "channel": "Direct",
-          "sessions": 284,
-          "users": 283
-        },
-        {
-          "channel": "Organic Search",
-          "sessions": 6,
-          "users": 5
-        },
-        {
-          "channel": "Organic Social",
-          "sessions": 3,
-          "users": 3
-        }
-      ],
-      "sources": [
-        {
-          "source": "(direct)",
-          "medium": "(none)",
-          "sessions": 284,
-          "users": 283
-        },
-        {
-          "source": "google",
-          "medium": "organic",
-          "sessions": 3,
-          "users": 2
-        },
-        {
-          "source": "t.co",
-          "medium": "referral",
-          "sessions": 3,
-          "users": 3
-        },
-        {
-          "source": "duckduckgo",
-          "medium": "organic",
-          "sessions": 2,
-          "users": 2
-        },
-        {
-          "source": "bing",
-          "medium": "organic",
-          "sessions": 1,
-          "users": 1
-        }
-      ]
-    },
-    "dailySessions": [
-      {
-        "date": "2026-08-08",
-        "sessions": 38
-      },
-      {
-        "date": "2026-08-09",
-        "sessions": 138
-      },
-      {
-        "date": "2026-08-10",
-        "sessions": 52
-      },
-      {
-        "date": "2026-08-11",
-        "sessions": 39
-      },
-      {
-        "date": "2026-08-12",
-        "sessions": 42
-      },
-      {
-        "date": "2026-08-13",
-        "sessions": 41
-      },
-      {
-        "date": "2026-08-14",
-        "sessions": 50
-      },
-      {
-        "date": "2026-08-15",
-        "sessions": 43
-      },
-      {
-        "date": "2026-08-16",
-        "sessions": 62
-      },
-      {
-        "date": "2026-08-17",
-        "sessions": 54
-      },
-      {
-        "date": "2026-08-18",
-        "sessions": 49
-      },
-      {
-        "date": "2026-08-19",
-        "sessions": 40
-      },
-      {
-        "date": "2026-08-20",
-        "sessions": 44
-      },
-      {
-        "date": "2026-08-21",
-        "sessions": 38
-      },
-      {
-        "date": "2026-08-22",
-        "sessions": 34
-      },
-      {
-        "date": "2026-08-23",
-        "sessions": 64
-      },
-      {
-        "date": "2026-08-24",
-        "sessions": 62
-      },
-      {
-        "date": "2026-08-25",
-        "sessions": 43
-      },
-      {
-        "date": "2026-08-26",
-        "sessions": 45
-      },
-      {
-        "date": "2026-08-27",
-        "sessions": 45
-      },
-      {
-        "date": "2026-08-28",
-        "sessions": 39
-      },
-      {
-        "date": "2026-08-29",
-        "sessions": 40
-      },
-      {
-        "date": "2026-08-30",
-        "sessions": 61
-      },
-      {
-        "date": "2026-08-31",
-        "sessions": 56
-      },
-      {
-        "date": "2026-09-01",
-        "sessions": 50
-      },
-      {
-        "date": "2026-09-02",
-        "sessions": 37
-      },
-      {
-        "date": "2026-09-03",
-        "sessions": 38
-      },
-      {
-        "date": "2026-09-04",
-        "sessions": 7
-      },
-      {
-        "date": "2026-09-05",
-        "sessions": 39
-      },
-      {
-        "date": "2026-09-06",
-        "sessions": 66
-      }
-    ],
-    "sessionAnomaly": {
-      "status": "normal",
-      "isAnomaly": false,
-      "severity": null,
-      "reason": "Latest sessions are within guarded thresholds",
-      "message": "Sessions normal on 2026-09-06: 66 vs same-weekday median 63",
-      "observedDate": "2026-09-06",
-      "observedSessions": 66,
-      "baselineSessions": 63,
-      "baselineDates": [
-        "2026-08-30",
-        "2026-08-23",
-        "2026-08-16",
-        "2026-08-09"
-      ],
-      "absoluteDrop": -3,
-      "percentageDrop": -4.8,
-      "confidence": "high",
-      "basis": "human-sessions"
-    },
-    "webVitals": {
-      "TTFB": {
-        "count": 454,
-        "average": 81.18502202643172,
-        "unit": "ms",
-        "ratings": {
-          "good": 450,
-          "needs-improvement": 1,
-          "poor": 3
-        },
-        "goodPercent": 99
-      },
-      "FCP": {
-        "count": 256,
-        "average": 364.52734375,
-        "unit": "ms",
-        "ratings": {
-          "good": 249,
-          "needs-improvement": 5,
-          "poor": 2
-        },
-        "goodPercent": 97
-      },
-      "LCP": {
-        "count": 79,
-        "average": 1118.4303797468353,
-        "unit": "ms",
-        "ratings": {
-          "good": 77,
-          "needs-improvement": 2,
-          "poor": 0
-        },
-        "goodPercent": 97
-      },
-      "CLS": {
-        "count": 76,
-        "average": 0.0525921052631579,
-        "unit": "",
-        "ratings": {
-          "good": 54,
-          "needs-improvement": 22,
-          "poor": 0
-        },
-        "goodPercent": 71
-      },
-      "INP": {
-        "count": 3,
-        "average": 101.33333333333333,
-        "unit": "ms",
-        "ratings": {
-          "good": 3,
-          "needs-improvement": 0,
-          "poor": 0
-        },
-        "goodPercent": 100
-      }
-    },
-    "toolInteractions": null
-  },
-  {
     "timestamp": "2026-09-09T10:32:00.156Z",
     "date": "2026-09-09",
     "period": {
@@ -36201,6 +35858,454 @@
         "ratings": {
           "good": 345,
           "needs-improvement": 13,
+          "poor": 0
+        },
+        "goodPercent": 96
+      }
+    },
+    "toolInteractions": {
+      "total": 20,
+      "byTool": [
+        {
+          "name": "slo_calculator",
+          "total": 20,
+          "actions": [
+            {
+              "action": "tab_switch",
+              "count": 20
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-12-21T13:58:23.000Z",
+    "date": "2026-12-21",
+    "period": {
+      "description": "Last 7 completed days",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-19",
+      "windowDays": 7,
+      "dataState": "finalized"
+    },
+    "summary": {
+      "sessions": 1219,
+      "users": 1201,
+      "pageViews": 1279,
+      "averageSessionDuration": 10,
+      "bounceRate": 0.87
+    },
+    "topPages": [
+      {
+        "page": "/blog",
+        "sessions": 180,
+        "users": 177,
+        "pageViews": 234
+      },
+      {
+        "page": "/",
+        "sessions": 198,
+        "users": 193,
+        "pageViews": 201
+      },
+      {
+        "page": "/runbook",
+        "sessions": 131,
+        "users": 131,
+        "pageViews": 131
+      },
+      {
+        "page": "/projects/incident-command-diagrams",
+        "sessions": 120,
+        "users": 120,
+        "pageViews": 120
+      },
+      {
+        "page": "/projects/retry-storm-simulator",
+        "sessions": 91,
+        "users": 91,
+        "pageViews": 110
+      },
+      {
+        "page": "/projects/slo-tool",
+        "sessions": 88,
+        "users": 88,
+        "pageViews": 88
+      },
+      {
+        "page": "/projects",
+        "sessions": 70,
+        "users": 65,
+        "pageViews": 64
+      },
+      {
+        "page": "/blog/2026-12-14-echonest-browser-playback-and-slack",
+        "sessions": 64,
+        "users": 63,
+        "pageViews": 62
+      },
+      {
+        "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
+        "sessions": 52,
+        "users": 52,
+        "pageViews": 51
+      },
+      {
+        "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
+        "sessions": 48,
+        "users": 48,
+        "pageViews": 48
+      }
+    ],
+    "blogPages": [
+      {
+        "page": "/blog/2026-12-14-echonest-browser-playback-and-slack",
+        "sessions": 64,
+        "users": 63,
+        "pageViews": 62
+      },
+      {
+        "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
+        "sessions": 52,
+        "users": 52,
+        "pageViews": 51
+      },
+      {
+        "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
+        "sessions": 48,
+        "users": 48,
+        "pageViews": 48
+      },
+      {
+        "page": "/blog/2026-03-31-axios-supply-chain-attack",
+        "sessions": 13,
+        "users": 13,
+        "pageViews": 13
+      },
+      {
+        "page": "/blog/2026-10-24-taking-control-of-a-samsung-frame",
+        "sessions": 6,
+        "users": 6,
+        "pageViews": 6
+      },
+      {
+        "page": "/blog/2026-01-getting-started-with-sre",
+        "sessions": 5,
+        "users": 5,
+        "pageViews": 5
+      },
+      {
+        "page": "/blog/2025-01-07-adventures-in-ai-assisted-web-development",
+        "sessions": 3,
+        "users": 3,
+        "pageViews": 3
+      },
+      {
+        "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
+        "sessions": 3,
+        "users": 3,
+        "pageViews": 3
+      },
+      {
+        "page": "/blog/2025-01-07-uptime-monitoring-for-a-personal-site",
+        "sessions": 2,
+        "users": 2,
+        "pageViews": 2
+      },
+      {
+        "page": "/blog/2025-01-07-writing-a-runbook-for-my-personal-website",
+        "sessions": 2,
+        "users": 2,
+        "pageViews": 2
+      },
+      {
+        "page": "/blog/2026-06-21-disk-utility-said-it-fixed-my-mac",
+        "sessions": 2,
+        "users": 2,
+        "pageViews": 2
+      },
+      {
+        "page": "/blog/2026-02-04-echonest-collaborative-music-queue",
+        "sessions": 1,
+        "users": 1,
+        "pageViews": 1
+      },
+      {
+        "page": "/blog/2026-02-24-openclaw-the-home-agent",
+        "sessions": 1,
+        "users": 1,
+        "pageViews": 1
+      },
+      {
+        "page": "/blog/hello-world",
+        "sessions": 1,
+        "users": 1,
+        "pageViews": 1
+      },
+      {
+        "page": "/blog/2026-07-24-the-state-of-being-home",
+        "sessions": 1,
+        "users": 1,
+        "pageViews": 0
+      }
+    ],
+    "deviceBreakdown": [
+      {
+        "device": "desktop",
+        "sessions": 807,
+        "users": 793
+      },
+      {
+        "device": "mobile",
+        "sessions": 412,
+        "users": 408
+      }
+    ],
+    "trafficSources": {
+      "channels": [
+        {
+          "channel": "Direct",
+          "sessions": 1168,
+          "users": 1156
+        },
+        {
+          "channel": "Organic Search",
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "channel": "AI Assistant",
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "channel": "Referral",
+          "sessions": 1,
+          "users": 1
+        }
+      ],
+      "sources": [
+        {
+          "source": "(direct)",
+          "medium": "(none)",
+          "sessions": 1168,
+          "users": 1156
+        },
+        {
+          "source": "google",
+          "medium": "organic",
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "source": "chatgpt.com",
+          "medium": "ai-assistant",
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "source": "serpcraft.online",
+          "medium": "referral",
+          "sessions": 1,
+          "users": 1
+        }
+      ]
+    },
+    "dailySessions": [
+      {
+        "date": "2026-11-20",
+        "sessions": 61
+      },
+      {
+        "date": "2026-11-21",
+        "sessions": 68
+      },
+      {
+        "date": "2026-11-22",
+        "sessions": 91
+      },
+      {
+        "date": "2026-11-23",
+        "sessions": 100
+      },
+      {
+        "date": "2026-11-24",
+        "sessions": 68
+      },
+      {
+        "date": "2026-11-25",
+        "sessions": 69
+      },
+      {
+        "date": "2026-11-26",
+        "sessions": 75
+      },
+      {
+        "date": "2026-11-27",
+        "sessions": 70
+      },
+      {
+        "date": "2026-11-28",
+        "sessions": 71
+      },
+      {
+        "date": "2026-11-29",
+        "sessions": 101
+      },
+      {
+        "date": "2026-11-30",
+        "sessions": 95
+      },
+      {
+        "date": "2026-12-01",
+        "sessions": 6
+      },
+      {
+        "date": "2026-12-02",
+        "sessions": 7
+      },
+      {
+        "date": "2026-12-03",
+        "sessions": 9
+      },
+      {
+        "date": "2026-12-04",
+        "sessions": 172
+      },
+      {
+        "date": "2026-12-05",
+        "sessions": 7
+      },
+      {
+        "date": "2026-12-06",
+        "sessions": 30
+      },
+      {
+        "date": "2026-12-07",
+        "sessions": 5
+      },
+      {
+        "date": "2026-12-08",
+        "sessions": 3
+      },
+      {
+        "date": "2026-12-09",
+        "sessions": 13
+      },
+      {
+        "date": "2026-12-10",
+        "sessions": 279
+      },
+      {
+        "date": "2026-12-11",
+        "sessions": 72
+      },
+      {
+        "date": "2026-12-12",
+        "sessions": 65
+      },
+      {
+        "date": "2026-12-13",
+        "sessions": 90
+      },
+      {
+        "date": "2026-12-14",
+        "sessions": 696
+      },
+      {
+        "date": "2026-12-15",
+        "sessions": 70
+      },
+      {
+        "date": "2026-12-16",
+        "sessions": 69
+      },
+      {
+        "date": "2026-12-17",
+        "sessions": 69
+      },
+      {
+        "date": "2026-12-18",
+        "sessions": 62
+      },
+      {
+        "date": "2026-12-19",
+        "sessions": 64
+      }
+    ],
+    "sessionAnomaly": {
+      "status": "normal",
+      "isAnomaly": false,
+      "severity": null,
+      "reason": "Latest sessions are within guarded thresholds",
+      "message": "Sessions normal on 2026-12-19: 64 vs same-weekday median 66.5",
+      "observedDate": "2026-12-19",
+      "observedSessions": 64,
+      "baselineSessions": 66.5,
+      "baselineDates": [
+        "2026-12-12",
+        "2026-12-05",
+        "2026-11-28",
+        "2026-11-21"
+      ],
+      "absoluteDrop": 2.5,
+      "percentageDrop": 3.8,
+      "confidence": "high",
+      "basis": "human-sessions"
+    },
+    "webVitals": {
+      "TTFB": {
+        "count": 1593,
+        "average": 86.86064030131827,
+        "unit": "ms",
+        "ratings": {
+          "good": 1564,
+          "needs-improvement": 6,
+          "poor": 19
+        },
+        "goodPercent": 98
+      },
+      "FCP": {
+        "count": 1209,
+        "average": 315.5550041356493,
+        "unit": "ms",
+        "ratings": {
+          "good": 1183,
+          "needs-improvement": 6,
+          "poor": 18
+        },
+        "goodPercent": 98
+      },
+      "LCP": {
+        "count": 811,
+        "average": 560.9876695437731,
+        "unit": "ms",
+        "ratings": {
+          "good": 807,
+          "needs-improvement": 0,
+          "poor": 2
+        },
+        "goodPercent": 100
+      },
+      "CLS": {
+        "count": 843,
+        "average": 0.04867615658362989,
+        "unit": "",
+        "ratings": {
+          "good": 613,
+          "needs-improvement": 217,
+          "poor": 11
+        },
+        "goodPercent": 73
+      },
+      "INP": {
+        "count": 360,
+        "average": 77.22222222222223,
+        "unit": "ms",
+        "ratings": {
+          "good": 344,
+          "needs-improvement": 14,
           "poor": 0
         },
         "goodPercent": 96
