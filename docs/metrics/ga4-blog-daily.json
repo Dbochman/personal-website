@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "collectedAt": "2026-12-21T13:57:49.072Z",
+  "collectedAt": "2026-12-24T13:03:41.558Z",
   "timeZone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
-    "endDate": "2026-12-19"
+    "endDate": "2026-12-22"
   },
   "source": "GA4 date + pagePath; completed property-timezone days",
   "notes": "Page views are additive. Sessions/users can overlap across posts and days. Empty pages means no activity reported by GA4, not proof tracking was active.",
@@ -10005,6 +10005,84 @@
           "pageViews": 4,
           "sessions": 4,
           "users": 4
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "pageViews": 13,
+      "pages": [
+        {
+          "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
+          "pageViews": 6,
+          "sessions": 6,
+          "users": 6
+        },
+        {
+          "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
+          "pageViews": 2,
+          "sessions": 2,
+          "users": 2
+        },
+        {
+          "page": "/blog/2026-08-09-the-smallest-useful-tailscale-setup",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-12-14-echonest-browser-playback-and-slack",
+          "pageViews": 4,
+          "sessions": 4,
+          "users": 4
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "pageViews": 14,
+      "pages": [
+        {
+          "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
+          "pageViews": 3,
+          "sessions": 3,
+          "users": 3
+        },
+        {
+          "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
+          "pageViews": 3,
+          "sessions": 4,
+          "users": 2
+        },
+        {
+          "page": "/blog/2026-03-31-axios-supply-chain-attack",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-12-14-echonest-browser-playback-and-slack",
+          "pageViews": 4,
+          "sessions": 4,
+          "users": 4
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "pageViews": 1,
+      "pages": [
+        {
+          "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
         }
       ]
     }
