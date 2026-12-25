@@ -1,3 +1,4 @@
+from copy import deepcopy
 import importlib.util
 import json
 import os
@@ -25,8 +26,11 @@ class MetricsDiffTests(unittest.TestCase):
         self.report = Path("docs/metrics/ga4-history.json")
         self.report.parent.mkdir(parents=True)
         self.snapshot = {"date": "2026-12-08", "timestamp": "2026-12-08T15:00:00Z",
-                         "summary": {"sessions": 3, "users": 2, "pageViews": 5},
-                         "period": {"endDate": "2026-12-06", "dataState": "finalized"}}
+                         "summary": {"sessions": 3, "users": 2, "pageViews": 5,
+                                     "averageSessionDuration": 10, "bounceRate": 0},
+                         "topPages": [], "deviceBreakdown": [],
+                         "period": {"description": "7d", "startDate": "2026-11-30",
+                                    "endDate": "2026-12-06", "dataState": "finalized"}}
         self.report.write_text(json.dumps([self.snapshot]))
         Path("package-lock.json").write_text("{}")
         self.base = self.commit()
@@ -83,6 +87,33 @@ class MetricsDiffTests(unittest.TestCase):
                         dict(daily, timeZone="UTC"), dict(daily, collectedAt="2026-12-07T15:00:00Z")):
             with self.assertRaises(ValueError):
                 policy.validate_report(path, invalid, daily)
+
+    def test_rejects_broken_traffic_chart_inputs(self):
+        for change in ({"topPages": [{}]}, {"blogPages": {}}, {"deviceBreakdown": [None]},
+                       {"trafficSources": {"channels": []}}, {"toolInteractions": {"total": 1}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                policy.check_traffic(dict(self.snapshot, **change))
+
+    def test_rejects_missing_billing_fields_used_by_the_dashboard(self):
+        path = "docs/metrics/github-billing-history.json"
+        report = [{"date": "2026-12-08", "timestamp": "2026-12-08T15:00:00Z",
+                   "period": {"start": "2026-12-01", "end": "2026-12-08", "description": "month"},
+                   "summary": {"totalMinutes": 1, "totalGrossAmount": 1, "totalDiscountAmount": 1, "totalNetAmount": 0},
+                   "byRunner": {runner: {"minutes": 1, "grossAmount": 1} for runner in ("linux", "macos", "windows")},
+                   "byRepository": [{"name": "site", "minutes": 1, "grossAmount": 1}],
+                   "storage": {"gbHours": 1, "grossAmount": 0}}]
+        policy.validate_report(path, report, report)
+        for keys in (("summary", "totalNetAmount"), ("summary", "totalDiscountAmount"),
+                     ("byRunner", "linux", "grossAmount"), ("byRunner", "windows"),
+                     ("byRepository", 0, "minutes"), ("byRepository",), ("period", "description"),
+                     ("storage", "gbHours"), ("storage", "grossAmount")):
+            invalid = deepcopy(report)
+            obj = invalid[0]
+            for key in keys[:-1]:
+                obj = obj[key]
+            del obj[keys[-1]]
+            with self.subTest(keys=keys), self.assertRaises(ValueError):
+                policy.validate_report(path, invalid, report)
 
     def test_rejects_report_deletion_and_symlinks(self):
         self.report.unlink()

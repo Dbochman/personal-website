@@ -59,9 +59,54 @@ def timestamp(value):
 
 def check_numbers(row, *keys):
     for key in keys:
-        value = row[key]
+        value = row.get(key) if isinstance(row, dict) else None
         if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
             raise ValueError(f"Invalid metric: {key}")
+
+
+def check_strings(row, *keys):
+    for key in keys:
+        if not isinstance(row, dict) or not isinstance(row.get(key), str):
+            raise ValueError(f"Invalid text field: {key}")
+
+
+def check_rows(rows, labels, numbers):
+    if not isinstance(rows, list):
+        raise ValueError("Expected an array of report rows")
+    for row in rows:
+        check_strings(row, *labels)
+        check_numbers(row, *numbers)
+
+
+def check_billing(row):
+    check_numbers(row.get("summary"), "totalMinutes", "totalGrossAmount",
+                  "totalDiscountAmount", "totalNetAmount")
+    check_strings(row.get("period"), "start", "end", "description")
+    check_numbers(row.get("storage"), "gbHours", "grossAmount")
+    runners = row.get("byRunner")
+    if not isinstance(runners, dict) or not {"linux", "macos", "windows"} <= runners.keys():
+        raise ValueError("Missing billing runner breakdown")
+    for runner in runners.values():
+        check_numbers(runner, "minutes", "grossAmount")
+    check_rows(row.get("byRepository"), ("name",), ("minutes", "grossAmount"))
+
+
+def check_traffic(row):
+    counts = ("sessions", "users")
+    check_numbers(row.get("summary"), *counts, "pageViews", "averageSessionDuration", "bounceRate")
+    check_strings(row.get("period"), "description", "startDate", "endDate")
+    check_rows(row.get("topPages"), ("page",), (*counts, "pageViews"))
+    check_rows(row.get("blogPages", []), ("page",), (*counts, "pageViews"))
+    check_rows(row.get("deviceBreakdown"), ("device",), counts)
+    if "trafficSources" in row:
+        check_rows(row["trafficSources"].get("channels"), ("channel",), counts)
+        check_rows(row["trafficSources"].get("sources"), ("source", "medium"), counts)
+    tools = row.get("toolInteractions")
+    if tools is not None:
+        check_numbers(tools, "total")
+        check_rows(tools.get("byTool"), ("name",), ("total",))
+        for tool in tools["byTool"]:
+            check_rows(tool.get("actions"), ("action",), ("count",))
 
 
 def validate_report(path, report, previous):
@@ -96,23 +141,29 @@ def validate_report(path, report, previous):
         for key in ("analytics", "searchConsole"):
             if timestamp(report[key]["lastCheck"]) < timestamp(previous[key]["lastCheck"]):
                 raise ValueError("Regressing summary source")
-        check_numbers(report["analytics"], "sessions_7d", "users_7d", "pageviews_7d")
-        check_numbers(report["searchConsole"], "clicks", "impressions")
+        check_numbers(report["analytics"], "sessions_7d", "users_7d", "pageviews_7d", "avgSessionDuration", "bounceRate")
+        check_rows(report["analytics"].get("topPages"), ("page",), ("pageViews",))
+        check_numbers(report["searchConsole"], "clicks", "impressions", "averageCTR", "averagePosition")
+        if "webVitals" in report:
+            for metric in report["webVitals"]["metrics"].values():
+                check_numbers(metric, "average", "count")
     elif name == "latest-multi-page.json":
         for row in report:
             timestamp(row["collectedAt"])
-            check_numbers(row, "performance", "accessibility", "seo")
+            check_numbers(row, "performance", "accessibility", "seo", "bestPractices")
+            check_strings(row, "page", "url", "lcp", "fcp", "cls", "tbt")
     else:
-        fields = {
-            "ga4-history.json": ("sessions", "users", "pageViews"),
-            "search-console-history.json": ("totalClicks", "totalImpressions"),
-            "github-billing-history.json": ("totalMinutes",),
-        }[name]
         dates = [date.fromisoformat(row["date"]) for row in report]
         if dates != sorted(set(dates)) or len(report) < len(previous):
             raise ValueError("Truncated, duplicate or unordered history")
         for row in report:
-            check_numbers(row["summary"], *fields)
+            if name == "github-billing-history.json":
+                check_billing(row)
+            elif name == "ga4-history.json":
+                check_traffic(row)
+            else:
+                check_numbers(row["summary"], "totalClicks", "totalImpressions", "averageCTR", "averagePosition")
+                check_rows(row.get("topPages", []), ("page",), ("clicks", "impressions", "ctr", "position"))
         key = "collectedAt" if name == "search-console-history.json" else "timestamp"
         if (dates[-1] < date.fromisoformat(previous[-1]["date"])
                 or timestamp(report[-1][key]) < timestamp(previous[-1][key])):
