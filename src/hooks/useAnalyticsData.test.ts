@@ -25,6 +25,15 @@ afterEach(() => {
 });
 
 describe('traffic report freshness', () => {
+  it('does not bake a dated report or warning into the static dashboard', () => {
+    vi.stubGlobal('__PRERENDER__', true);
+    vi.stubGlobal('fetch', vi.fn());
+    const { result } = renderHook(() => useAnalyticsData());
+    expect(result.current.isLoading).toBe(true);
+    expect(result.current.warning).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it('keeps other metrics available when the daily file is missing, without substituting weekly data', async () => {
     mockReports('2026-10-31T10:00:00Z', false, true);
     const { result } = renderHook(() => useAnalyticsData());

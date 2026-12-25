@@ -61,20 +61,23 @@ test('functional tests cannot be removed to obtain a passing exception run', () 
   assert.match(result.stderr, /Missing required PR validation/);
 });
 
-test('metrics audit mode requires the verified diff output and base classifier', () => {
+test('only an exact same-repository metrics diff verified from the base can select data validation', () => {
   for (const mutate of [
     text => text.replace('steps.metrics-diff.outputs.metrics_only', 'true'),
-    text => text.replace(/git show .*metrics-diff-check\.py.*python3 -/, 'python3 .github/security/metrics-diff-check.py'),
+    text => text.replace(/git show .*metrics-diff-check\.py.*python3 -I -/, 'python3 .github/security/metrics-diff-check.py'),
+    text => text.replace('BASE_SHA: ${{ github.event.pull_request.base.sha }}', 'BASE_SHA: ${{ github.sha }}'),
+    text => text.replace('github.event.pull_request.head.repo.full_name == github.repository && ', ''),
+    text => text.replace('id: metrics-diff', 'id: metrics-diff\n        continue-on-error: true'),
   ]) {
     const result = check(mutate);
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /Metrics audit policy requires/);
+    assert.match(result.stderr, /Metrics validation requires/);
   }
 });
 
 test('blog syntax check cannot be skipped or made optional', () => {
   for (const flag of ['if: false', 'continue-on-error: true']) {
-    const result = check(text => text.replace('      - name: Verify blog-only Markdown\n',
+    const result = check(text => text.replace('      - name: Verify blog-only Markdown\n        if: *application\n',
       `      - name: Verify blog-only Markdown\n        ${flag}\n`));
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /Blog Markdown gate/);
@@ -83,7 +86,7 @@ test('blog syntax check cannot be skipped or made optional', () => {
 
 test('functional tests cannot be skipped or allowed to fail', () => {
   for (const flag of ['if: false', 'continue-on-error: true']) {
-    const result = check(text => text.replace('      - name: Type check\n', `      - name: Type check\n        ${flag}\n`));
+    const result = check(text => text.replace('      - name: Type check\n        if: *application\n', `      - name: Type check\n        ${flag}\n`));
     assert.notEqual(result.status, 0);
   }
 });

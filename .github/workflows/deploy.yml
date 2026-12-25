@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       is_content_only: ${{ steps.check.outputs.content_only }}
+      pages_tip: ${{ steps.reports.outputs.pages_tip }}
     steps:
       # BEGIN GENERATED TLS BOOTSTRAP — .github/security/sync-workflows.mjs
       - &tls-bootstrap
@@ -168,9 +169,47 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 10
+          persist-credentials: false
+      - name: Validate the actual push before selecting report publication
+        id: metrics-diff
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            python3 -I .github/security/metrics-diff-check.py --push
+          fi
+
+      - name: Set up Node for the standalone report copier
+        if: steps.metrics-diff.outputs.metrics_only == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Prepare sanitized reports against the deployed revision
+        id: reports
+        if: steps.metrics-diff.outputs.metrics_only == 'true'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: bash scripts/prepare-metrics-deploy.sh
+
+      - name: Upload public reports only
+        if: steps.reports.outputs.pages_tip != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: public-reports
+          path: ${{ runner.temp }}/public-reports
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Detect content-only changes
         id: check
         run: |
+          if [ "${{ steps.metrics-diff.outputs.metrics_only }}" = true ] && [ -z "${{ steps.reports.outputs.pages_tip }}" ]; then
+            echo "content_only=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           BEFORE=${{ github.event.before }}
           if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             echo "content_only=false" >> "$GITHUB_OUTPUT"
@@ -200,6 +239,7 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     needs: detect-changes
+    if: needs.detect-changes.outputs.pages_tip == ''
     steps:
       - *tls-bootstrap
       - name: Checkout source
@@ -305,6 +345,60 @@ jobs:
           name: playwright-test-results
           path: playwright-report/
           retention-days: 7
+
+  publish-metrics:
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.pages_tip != ''
+    permissions: {}
+    timeout-minutes: 10
+    steps:
+      - *tls-bootstrap
+      # No application checkout or dependency installation in this job.
+      - name: Download public reports
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: public-reports
+          path: reports
+
+      - name: Update only report files on the existing Pages tree
+        working-directory: reports
+        env:
+          PAGES_TIP: ${{ needs.detect-changes.outputs.pages_tip }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          set -euo pipefail
+          git init -b main
+          git fetch --no-tags --depth=1 https://github.com/Dbochman/dbochman.github.io.git refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$PAGES_TIP"
+          # Load the tree into the index only. Never execute or replace site files.
+          git update-ref refs/heads/main "$PAGES_TIP"
+          git read-tree "$PAGES_TIP"
+          git add -- build-info.json metrics/{ga4-blog-daily,ga4-history,github-billing-history,latest,search-console-history}.json
+          if test -f lighthouse-reports/summary.json; then
+            git add -- lighthouse-reports/summary.json
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='github-actions[bot]@users.noreply.github.com' \
+            commit -m "Publish analytics for $GITHUB_SHA"
+          git push "https://x-access-token:${DEPLOY_TOKEN}@github.com/Dbochman/dbochman.github.io.git" HEAD:main
+
+      - name: Verify deployed reports and build marker
+        working-directory: reports
+        run: |
+          set -euo pipefail
+          deadline=$((SECONDS + 360))
+          for file in build-info.json metrics/*.json lighthouse-reports/summary.json; do
+            test -f "$file" || continue
+            until curl -fsS --max-time 15 -H 'Cache-Control: no-cache' \
+              "https://dylanbochman.com/$file" | cmp -s "$file" -; do
+              if (( SECONDS >= deadline )); then
+                echo "::error::Timed out waiting for $file"
+                exit 1
+              fi
+              sleep 8
+            done
+            echo "Verified $file"
+          done
 
   deploy:
     runs-on: ubuntu-latest
