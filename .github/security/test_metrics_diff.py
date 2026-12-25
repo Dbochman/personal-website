@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -23,7 +24,10 @@ class MetricsDiffTests(unittest.TestCase):
         self.git("config", "user.email", "fixture@example.invalid")
         self.report = Path("docs/metrics/ga4-history.json")
         self.report.parent.mkdir(parents=True)
-        self.report.write_text("[]")
+        self.snapshot = {"date": "2026-12-08", "timestamp": "2026-12-08T15:00:00Z",
+                         "summary": {"sessions": 3, "users": 2, "pageViews": 5},
+                         "period": {"endDate": "2026-12-06", "dataState": "finalized"}}
+        self.report.write_text(json.dumps([self.snapshot]))
         Path("package-lock.json").write_text("{}")
         self.base = self.commit()
 
@@ -41,8 +45,9 @@ class MetricsDiffTests(unittest.TestCase):
         return policy.metrics_only(self.base, head, merge)
 
     def test_accepts_an_existing_generated_report_update(self):
-        self.report.write_text('[{"date":"2026-12-09"}]')
+        self.report.write_text(json.dumps([dict(self.snapshot, timestamp="2026-12-08T16:00:00Z")]))
         head = self.commit()
+        self.assertTrue(policy.reports_only(self.base, head))
         self.assertTrue(self.check_merge(head))
         with self.assertRaisesRegex(ValueError, "does not match"):
             policy.metrics_only(self.base, head, head)
@@ -55,6 +60,29 @@ class MetricsDiffTests(unittest.TestCase):
         self.git("reset", "--hard", head)
         Path("docs/metrics/new.json").write_text("{}")
         self.assertFalse(self.check_merge(self.commit()))
+
+    def test_rejects_regressions_duplicates_and_non_finite_metrics(self):
+        for data in ([], [self.snapshot, self.snapshot],
+                     [dict(self.snapshot, timestamp="2026-12-07T15:00:00Z")],
+                     [dict(self.snapshot, summary=dict(self.snapshot["summary"], users=-1))]):
+            self.report.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                self.check_merge(self.commit())
+        for invalid in ('[{"a":1,"a":2}]', '[1e999]'):
+            self.report.write_text(invalid)
+            with self.assertRaises(ValueError):
+                self.check_merge(self.commit())
+
+    def test_checks_blog_coverage_and_totals_including_days_without_views(self):
+        path = "docs/metrics/ga4-blog-daily.json"
+        daily = {"schemaVersion": 1, "timeZone": "America/New_York", "collectedAt": "2026-12-08T15:00:00Z",
+                 "coverage": {"startDate": "2026-12-06", "endDate": "2026-12-06"},
+                 "days": [{"date": "2026-12-06", "pageViews": 0, "pages": []}]}
+        policy.validate_report(path, daily, daily)
+        for invalid in (dict(daily, days=[]), dict(daily, days=[dict(daily["days"][0], pageViews=2)]),
+                        dict(daily, timeZone="UTC"), dict(daily, collectedAt="2026-12-07T15:00:00Z")):
+            with self.assertRaises(ValueError):
+                policy.validate_report(path, invalid, daily)
 
     def test_rejects_report_deletion_and_symlinks(self):
         self.report.unlink()

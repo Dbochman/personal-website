@@ -66,6 +66,9 @@ export function useAnalyticsData(): AnalyticsData {
   });
 
   useEffect(() => {
+    // The static snapshot keeps the loading state. Visitors fetch live reports.
+    if ('__PRERENDER__' in window) return;
+
     async function loadData() {
       const [latestResult, ga4Result, searchResult, lighthouseResult, billingResult, blogDailyResult] = await Promise.all([
         fetchJson<LatestMetrics>('/metrics/latest.json'),

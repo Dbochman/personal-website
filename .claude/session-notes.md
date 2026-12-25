@@ -1113,3 +1113,31 @@ runtime paths, raw captures, and authentication material.
   312 unit tests; 17 audit, publishing and daily-export tests; full production
   build with 53 prerendered routes; hard bundle budgets; 32 browser smoke tests.
   The existing 600 KiB soft chunk warning remains (largest chunk: 629.2 KiB).
+
+## 2026-12-25 — Traffic publication stopped after December 21
+
+- Collection succeeded on December 22–25. PRs #416, #417, #418 and #420
+  passed the metrics classifier but failed the required audit. The first
+  blocker was parse5. Later checks also flagged axios and es-toolkit.
+  The development-only semver finding was a warning as intended by #397.
+  The public freshness check opened #419 on December 24.
+- A lockfile refresh cleared the full and production audits without changing
+  policy. The local production build reproduced both warnings with main's
+  data and cleared them with #420, which covers visits through December 23.
+- All four exports used the same base. The daily blog report in #420 covers
+  every day, but each GA4 history contains only one new rolling snapshot.
+  To retain December 22–24, take the last entry from each earlier PR before
+  the December 25 entry, in date order, then keep the last 90 entries. Verified
+  that the common history matches and both charts render with this recovery.
+  Publishing older reports in full after #420 would move coverage backwards.
+
+## 2026-12-25 — Independent report publication
+
+- The protected PR check now uses the base revision's Python validator for
+  verified report changes. Other revisions keep the blocking application audit
+  and suite. A separate read-only daily workflow audits unchanged dependencies.
+- Deployment validates the pushed diff and compares the Pages build marker to
+  its base. A match permits a fast-forward update of sanitized public reports.
+  A mismatch requires a full build. Verify both report bytes and the marker.
+- Both analytics routes used to embed dated traffic in the prerendered HTML.
+  Snapshotting their loading state keeps that HTML reusable between exports.

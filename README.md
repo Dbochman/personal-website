@@ -37,7 +37,11 @@ npm run dev    # http://localhost:8080
 ## Dependency security maintenance
 
 Run `npm ci`, `npm audit`, and `npm audit --omit=dev` with Node 24+. PR checks
-audit the full dependency tree, including development tools. Validate migrations
+audit the full dependency tree, including development tools, for application
+and mixed changes. A separate daily audit monitors unchanged dependencies.
+Verified automated report updates use [data validation and publication](.github/security/README.md)
+without installing application dependencies in PR checks or rebuilding the site.
+Validate migrations
 with `npm run lint`, `npm run typecheck`, `npm test -- --run`, `npm run build`,
 `npm run check-bundle-budget`, and the Playwright `@smoke` suite against preview.
 

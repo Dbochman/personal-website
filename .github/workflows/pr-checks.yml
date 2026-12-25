@@ -386,15 +386,19 @@ jobs:
           set -euo pipefail
           [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
           git -c credential.helper= fetch --no-tags --depth=1 origin "$BASE_SHA"
-          git show "$BASE_SHA:.github/security/metrics-diff-check.py" | python3 -
+          git show "$BASE_SHA:.github/security/metrics-diff-check.py" | python3 -I -
 
+      # An absent classifier result always selects the full application checks.
       - name: Install dependencies
+        if: &application steps.metrics-diff.outputs.metrics_only != 'true'
         run: npm ci
 
       - name: Verify blog-only Markdown
+        if: *application
         run: node .github/security/blog-content-check.mjs
 
       - name: Verify CI trust policy
+        if: *application
         run: |
           node .github/security/sync-workflows.mjs --check
           node --test .github/security/test_sync_workflows.mjs
@@ -402,23 +406,26 @@ jobs:
           node .github/security/probe.mjs
 
       - name: Security audit
-        env:
-          VERIFIED_METRICS_ONLY: ${{ steps.metrics-diff.outputs.metrics_only }}
+        if: *application
         run: node scripts/audit-dependencies.mjs
 
       # Playwright runs the runner's preinstalled Chrome (channel: 'chrome' in
       # playwright.config.ts and scripts/prerender.mjs when CI=true) — browser
       # downloads from Playwright's CDN hung indefinitely on 2026-06-10.
       - name: Verify system Chrome
+        if: *application
         run: google-chrome --version
 
       - name: Lint
+        if: *application
         run: npm run lint
 
       - name: Type check
+        if: *application
         run: npm run typecheck
 
       - name: Unit tests
+        if: *application
         run: |
           node --test .github/codex/review-workflow.test.mjs
           node --test .github/security/test_prerender.mjs
@@ -429,16 +436,21 @@ jobs:
           npm test
 
       - name: Build
+        if: *application
         run: npm run build
 
       - name: Check bundle size budget
+        if: *application
         run: npm run check-bundle-budget
 
       - name: Start preview server
+        if: *application
         run: npm run preview &
 
       - name: Wait for server
+        if: *application
         run: npx wait-on http://localhost:4173 --timeout 30000
 
       - name: Smoke tests
+        if: *application
         run: BASE_URL=http://localhost:4173 npx playwright test --grep @smoke

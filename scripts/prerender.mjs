@@ -102,6 +102,9 @@ async function prerender() {
       : await chromium.launch({ channel: 'chrome' });
     context = await browser.newContext();
     const page = await context.newPage();
+    // Reports publish independently of HTML. Snapshot the dashboard's loading
+    // state so a later JSON update cannot leave yesterday's warning in the HTML.
+    await page.addInitScript(() => { window.__PRERENDER__ = true; });
 
     // Get indexable content from the same generated data used by the sitemap.
     const blogRoutes = loadBlogRoutes();

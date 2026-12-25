@@ -92,29 +92,40 @@ for (const filename of readdirSync(directory).filter(name => name.endsWith('.yml
     }
     const install = job.steps.findIndex(step => step.run === 'npm ci');
     const metricsDiff = job.steps[install - 1];
-    const audit = job.steps.find(step => step.run === 'node scripts/audit-dependencies.mjs');
-    if (metricsDiff?.id !== 'metrics-diff' || metricsDiff['continue-on-error'] ||
+    const application = "steps.metrics-diff.outputs.metrics_only != 'true'";
+    if (install !== 3 || metricsDiff?.id !== 'metrics-diff' || metricsDiff['continue-on-error'] ||
         metricsDiff.if !== "github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'automation/metrics-')" ||
-        !metricsDiff.run?.includes('git show "$BASE_SHA:.github/security/metrics-diff-check.py" | python3 -') ||
-        audit?.env?.VERIFIED_METRICS_ONLY !== '${{ steps.metrics-diff.outputs.metrics_only }}' ||
-        job.steps.some(step => step !== audit && step.env?.VERIFIED_METRICS_ONLY !== undefined) ||
-        job.env?.VERIFIED_METRICS_ONLY !== undefined || workflow.env.VERIFIED_METRICS_ONLY !== undefined) {
-      throw new Error('Metrics audit policy requires a verified generated-data diff from the PR base');
+        metricsDiff.env?.BASE_SHA !== '${{ github.event.pull_request.base.sha }}' ||
+        metricsDiff.env?.HEAD_SHA !== '${{ github.event.pull_request.head.sha }}' ||
+        metricsDiff.env?.HEAD_REF !== '${{ github.event.pull_request.head.ref }}' ||
+        metricsDiff.run !== [
+          'set -euo pipefail',
+          '[[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]',
+          'git -c credential.helper= fetch --no-tags --depth=1 origin "$BASE_SHA"',
+          'git show "$BASE_SHA:.github/security/metrics-diff-check.py" | python3 -I -', '',
+        ].join('\n') || job.steps[install].if !== application) {
+      throw new Error('Metrics validation requires a verified generated-data diff from the PR base');
     }
     if (job.steps[install + 1]?.run !== 'node .github/security/blog-content-check.mjs' ||
-        job.steps[install + 1].if !== undefined || job.steps[install + 1]['continue-on-error'] ||
+        job.steps[install + 1].if !== application || job.steps[install + 1]['continue-on-error'] ||
         /BLOG_CONTENT_GATE:|BLOG_CONTENT_FILES:/.test(result)) {
       throw new Error('Blog Markdown gate must follow install before any content execution');
+    }
+    if (job.steps.slice(install).some(step => step.if !== application || step['continue-on-error'])) {
+      throw new Error('Only verified metrics may skip application validation');
     }
     for (const required of ['npm ci', 'node scripts/audit-dependencies.mjs', 'npm run lint',
       'npm run typecheck', 'npm test', 'npm run build', 'npm run check-bundle-budget',
       'node --test .github/codex/review-workflow.test.mjs',
       'node --test .github/security/test_prerender.mjs',
       'node --test .github/security/test_blog_content.mjs',
+      'node --test .github/security/test_metrics_publishing.mjs',
+      'node --test .github/security/test_dependency_audit.mjs',
+      "python3 -m unittest discover -s .github/security -p 'test_*.py'",
       'BASE_URL=http://localhost:4173 npx playwright test --grep @smoke',
       'node .github/security/probe.mjs']) {
       if (!job.steps.some(step => step.run?.split('\n').includes(required) &&
-          step.if === undefined && !step['continue-on-error'])) {
+          step.if === application && !step['continue-on-error'])) {
         throw new Error(`Missing required PR validation: ${required}`);
       }
     }
