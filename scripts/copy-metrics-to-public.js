@@ -110,9 +110,10 @@ for (const { src, dest, sanitizer } of filesToSanitize) {
   console.log(`  ✓ Sanitized and copied ${src}`);
 }
 
+// Daily publication leaves Lighthouse alone unless a weekly report changed.
 // Lighthouse summary: prefer the latest data from the lighthouse-metrics
 // branch over the (stale) tracked copy on main.
-{
+if (!process.argv.includes('--reports-only')) {
   const dest = join(rootDir, 'public/lighthouse-reports/summary.json');
   mkdirSync(dirname(dest), { recursive: true });
 

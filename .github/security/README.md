@@ -22,11 +22,22 @@ updated and checks rerun; failed checks leave it open for inspection.
 For a same-repository automation PR, the required check can verify the exact
 GitHub merge tree against its base using the classifier from that base.
 Only changes to existing, regular JSON reports on the generated metrics
-allowlist qualify. Those revisions still run the full audit and suite.
-Low and moderate advisories affecting only development dependencies are
-reported as warnings for those revisions. Production findings, high and
-critical development findings, and audit failures still block publication.
-Every ordinary PR remains subject to the full blocking audit.
+allowlist qualify. The required `test` job validates report structure, timestamps,
+history ordering and blog coverage using Python and Git before installing npm
+dependencies. A malformed report fails. A missing or negative classification
+selects the full application checks, including the blocking dependency audit.
+Every application PR and mixed change follows that path. The separate read-only
+`dependency-audit.yml` runs the same audit daily at 08:23 UTC and on demand.
+
+Deployment rechecks the complete push. When the live Pages repository matches
+the source base, the standalone copier strips search queries. An isolated job
+adds only public JSON and the updated build marker to the deployed tree with a
+fast-forward push. It checks the Pages tip again before publishing and compares
+the public files against the artifact. A mismatched base selects a complete
+build to avoid dropping a previous application change. The marker's `sha` tracks
+the latest deployment, while `appSha` and `builtAt` identify the reused build.
+The dashboard prerenders a loading state and reads reports at runtime.
+
 The daily workflow checks the public GA4 files and reports freshness or
 endpoint failures through its existing analytics incident when the published
 data is over 48 hours old or its freshness cannot be verified.

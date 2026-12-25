@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish generated metrics through the same required checks as other changes.
+# The required check validates generated reports against the protected base.
 # Checkout must use DEPLOY_TOKEN so the resulting PR triggers validation.
 set -euo pipefail
 
@@ -39,7 +39,7 @@ Refresh the generated analytics reports collected by the scheduled/manual export
 Source run: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
 
 Only docs/metrics JSON files are included. Auto-merge waits for the required
-checks and branch protection; merging triggers the normal site deployment.
+checks and branch protection. Deployment verifies the public reports.
 EOF
 pr_url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
   --title 'chore: refresh analytics reports [skip-changelog]' --body-file "$body")
