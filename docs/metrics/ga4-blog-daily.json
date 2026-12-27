@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "collectedAt": "2026-12-26T12:14:53.417Z",
+  "collectedAt": "2026-12-27T12:13:29.477Z",
   "timeZone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
-    "endDate": "2026-12-24"
+    "endDate": "2026-12-25"
   },
   "source": "GA4 date + pagePath; completed property-timezone days",
   "notes": "Page views are additive. Sessions/users can overlap across posts and days. Empty pages means no activity reported by GA4, not proof tracking was active.",
@@ -10137,6 +10137,54 @@
           "pageViews": 1,
           "sessions": 1,
           "users": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "pageViews": 60,
+      "pages": [
+        {
+          "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
+          "pageViews": 6,
+          "sessions": 6,
+          "users": 6
+        },
+        {
+          "page": "/blog/2026-01-14-the-site-that-plans-itself",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-01-24-retrospectives-that-actually-change-things",
+          "pageViews": 16,
+          "sessions": 16,
+          "users": 16
+        },
+        {
+          "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
+          "pageViews": 13,
+          "sessions": 13,
+          "users": 13
+        },
+        {
+          "page": "/blog/2026-02-24-openclaw-the-home-agent",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
+        },
+        {
+          "page": "/blog/2026-03-31-axios-supply-chain-attack",
+          "pageViews": 5,
+          "sessions": 5,
+          "users": 5
+        },
+        {
+          "page": "/blog/2026-12-14-echonest-browser-playback-and-slack",
+          "pageViews": 18,
+          "sessions": 18,
+          "users": 18
         }
       ]
     }
