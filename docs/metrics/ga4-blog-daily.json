@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "collectedAt": "2026-12-28T15:19:17.824Z",
+  "collectedAt": "2026-12-29T14:22:42.752Z",
   "timeZone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
-    "endDate": "2026-12-26"
+    "endDate": "2026-12-27"
   },
   "source": "GA4 date + pagePath; completed property-timezone days",
   "notes": "Page views are additive. Sessions/users can overlap across posts and days. Empty pages means no activity reported by GA4, not proof tracking was active.",
@@ -10209,6 +10209,30 @@
           "pageViews": 2,
           "sessions": 2,
           "users": 2
+        },
+        {
+          "page": "/blog/2026-12-14-echonest-browser-playback-and-slack",
+          "pageViews": 2,
+          "sessions": 2,
+          "users": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "pageViews": 9,
+      "pages": [
+        {
+          "page": "/blog/2026-01-08-fixing-404-errors-on-github-pages-spas",
+          "pageViews": 6,
+          "sessions": 6,
+          "users": 6
+        },
+        {
+          "page": "/blog/2026-01-25-dotfiles-for-ai-assisted-development",
+          "pageViews": 1,
+          "sessions": 1,
+          "users": 1
         },
         {
           "page": "/blog/2026-12-14-echonest-browser-playback-and-slack",
