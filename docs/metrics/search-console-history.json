@@ -1,21 +1,5 @@
 [
   {
-    "timestamp": "2025-12-31T00:00:00.000Z",
-    "date": "2025-12-31",
-    "dataState": "final",
-    "windowDays": 7,
-    "period": {
-      "start": "2025-12-25",
-      "end": "2025-12-31"
-    },
-    "summary": {
-      "totalClicks": 0,
-      "totalImpressions": 0,
-      "averageCTR": 0,
-      "averagePosition": 0
-    }
-  },
-  {
     "timestamp": "2026-01-01T00:00:00.000Z",
     "date": "2026-01-01",
     "dataState": "final",
@@ -5837,20 +5821,36 @@
       "totalImpressions": 48,
       "averageCTR": 2.08,
       "averagePosition": 6.9
+    }
+  },
+  {
+    "timestamp": "2026-12-31T00:00:00.000Z",
+    "date": "2026-12-31",
+    "dataState": "final",
+    "windowDays": 7,
+    "period": {
+      "start": "2026-12-25",
+      "end": "2026-12-31"
     },
-    "collectedAt": "2027-01-01T14:19:53.765Z",
+    "summary": {
+      "totalClicks": 1,
+      "totalImpressions": 49,
+      "averageCTR": 2.04,
+      "averagePosition": 6.9
+    },
+    "collectedAt": "2027-01-02T12:53:25.550Z",
     "detailCoverage": {
       "queries": {
         "rowCount": 1,
         "clicks": 0,
         "impressions": 3,
-        "impressionShare": 6.3
+        "impressionShare": 6.1
       },
       "pages": {
-        "rowCount": 13,
+        "rowCount": 12,
         "clicks": 1,
-        "impressions": 58,
-        "impressionShare": 120.8
+        "impressions": 59,
+        "impressionShare": 120.4
       }
     },
     "topQueries": [
@@ -5873,16 +5873,16 @@
       {
         "page": "https://dylanbochman.com/blog/2026-06-21-disk-utility-said-it-fixed-my-mac",
         "clicks": 0,
-        "impressions": 18,
+        "impressions": 20,
         "ctr": 0,
-        "position": 7.1
+        "position": 7
       },
       {
         "page": "https://dylanbochman.com/blog/2026-01-15-decap-cms-netlify-setup-guide",
         "clicks": 0,
-        "impressions": 10,
+        "impressions": 11,
         "ctr": 0,
-        "position": 7.6
+        "position": 7.7
       },
       {
         "page": "https://dylanbochman.com/",
@@ -5920,18 +5920,18 @@
         "position": 2.5
       },
       {
-        "page": "https://dylanbochman.com/blog/2026-10-24-taking-control-of-a-samsung-frame",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 7.5
-      },
-      {
         "page": "https://dylanbochman.com/blog/2026-07-20-the-har-was-the-easy-part",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 8
+      },
+      {
+        "page": "https://dylanbochman.com/blog/2026-02-04-echonest-collaborative-music-queue",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
       }
     ]
   }
